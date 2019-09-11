@@ -1,14 +1,33 @@
 import { ApolloProvider } from '@apollo/react-hooks'
 import ApolloClient from 'apollo-boost'
+import * as Font from 'expo-font'
 import React from 'react'
+import { useEffect, useState } from 'react'
+import { ActivityIndicator } from 'react-native'
 import AppNavigationContainer from './src/navigation/AppNavigationContainer'
 import NavigationService from './src/navigation/NavigationService'
+import Constants from './src/utils/constants'
 
 const client = new ApolloClient({
-  uri: 'https://32ypr38l61.sse.codesandbox.io',
+  uri: 'http://localhost:4000',
 })
 
 export default () => {
+  const [fontsLoaded, setFontsLoaded] = useState(false)
+  useEffect(() => {
+    const fetchFonts = async () => {
+      await Font.loadAsync({
+        [Constants.fontanaLight]: require('./assets/fonts/fontana-light.otf'),
+        [Constants.fontanaSemibold]: require('./assets/fonts/fontana-semibold.otf'),
+        [Constants.goboldBold]: require('./assets/fonts/gobold-bold.ttf'),
+      })
+      setFontsLoaded(true)
+    }
+    fetchFonts()
+  }, [])
+  if (!fontsLoaded) {
+    return <ActivityIndicator size='large' color='#0000ff' />
+  }
   return (
     <ApolloProvider client={client}>
       <AppNavigationContainer

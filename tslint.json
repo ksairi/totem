@@ -14,13 +14,7 @@
       "SchemaBuilder",
       "RequestPromise"
     ],
-    "no-floating-promises": [
-      true,
-      "Bluebird",
-      "Thenable",
-      "SchemaBuilder",
-      "RequestPromise"
-    ],
+    "no-floating-promises": false,
     "promise-function-async": true,
     "ordered-imports": false,
     "no-console": false,
