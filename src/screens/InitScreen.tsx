@@ -4,12 +4,16 @@ import React from 'react'
 import {
   ActivityIndicator,
   Dimensions,
+  Image,
   ImageBackground,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native'
+import Footer from '../components/Footer'
+import Header from '../components/Header'
+import { fontFamily } from '../utils/constants'
 import Error from './../components/Error'
 
 const GET_DESTACADOS = gql`
@@ -34,8 +38,17 @@ const onPressScreen = navigation => () => {
 
 const getWelcomeComponent = () => (
   <View style={styles.welcomeContainer}>
-    <Text>BIENVENIDO</Text>
-    <Text>TOCCA LA PANTALLA PARA HACER TU PEDIDO</Text>
+    <Text
+      style={{
+        fontFamily: fontFamily.goboldBold,
+        fontSize: 20,
+        paddingBottom: 5,
+      }}>
+      BIENVENIDO
+    </Text>
+    <Text style={{ fontFamily: fontFamily.goboldBold, fontSize: 14 }}>
+      TOCA LA PANTALLA PARA HACER TU PEDIDO
+    </Text>
   </View>
 )
 
@@ -46,15 +59,26 @@ const showDestacados = (destacados, navigation) => {
       <TouchableOpacity
         style={styles.container}
         onPress={onPressScreen(navigation)}>
+        <Header style={{ flex: 0.5 }} />
         <TouchableOpacity
           key={destacado.id}
-          onPress={onPressImg(navigation, destacado.productoAVender.nombre)}>
+          onPress={onPressImg(navigation, destacado.productoAVender.nombre)}
+          style={styles.imgContainer}>
           <ImageBackground
             style={styles.img}
-            source={{ uri: destacado.urlFoto }}
-          />
+            source={{ uri: destacado.urlFoto }}>
+            <Image
+              style={{
+                width: 75,
+                height: 75,
+                alignSelf: 'flex-end',
+              }}
+              source={require('../../assets/imgs/logo.png')}
+            />
+          </ImageBackground>
         </TouchableOpacity>
         {getWelcomeComponent()}
+        <Footer style={{ flex: 0.3 }} />
       </TouchableOpacity>
     )
   }
@@ -78,13 +102,24 @@ export default ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  welcomeContainer: {},
+  welcomeContainer: {
+    flex: 0.5,
+  },
   img: {
-    width: Dimensions.get('window').width - 70,
+    width: Dimensions.get('window').width - 20,
     height: Dimensions.get('window').height - 150,
+    justifyContent: 'flex-end',
+    paddingRight: 30,
+  },
+  imgContainer: {
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
+    borderTopRightRadius: 20,
+    borderTopLeftRadius: 20,
+    overflow: 'hidden',
   },
 })

@@ -6,10 +6,10 @@ import { useEffect, useState } from 'react'
 import { ActivityIndicator } from 'react-native'
 import AppNavigationContainer from './src/navigation/AppNavigationContainer'
 import NavigationService from './src/navigation/NavigationService'
-import Constants from './src/utils/constants'
+import { fontFamily } from './src/utils/constants'
 
 const client = new ApolloClient({
-  uri: 'http://localhost:4000',
+  uri: 'http://10.0.2.2:4000',
 })
 
 export default () => {
@@ -17,9 +17,9 @@ export default () => {
   useEffect(() => {
     const fetchFonts = async () => {
       await Font.loadAsync({
-        [Constants.fontanaLight]: require('./assets/fonts/fontana-light.otf'),
-        [Constants.fontanaSemibold]: require('./assets/fonts/fontana-semibold.otf'),
-        [Constants.goboldBold]: require('./assets/fonts/gobold-bold.ttf'),
+        [fontFamily.fontanaLight]: require('./assets/fonts/fontana-light.otf'),
+        [fontFamily.fontanaSemibold]: require('./assets/fonts/fontana-semibold.otf'),
+        [fontFamily.goboldBold]: require('./assets/fonts/gobold-bold.ttf'),
       })
       setFontsLoaded(true)
     }
