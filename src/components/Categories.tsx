@@ -1,0 +1,63 @@
+import { useQuery } from '@apollo/react-hooks'
+import { gql } from 'apollo-boost'
+import React, { useCallback } from 'react'
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native'
+import { TouchableOpacity } from 'react-native-gesture-handler'
+import Error from '../components/Error'
+import { fontFamily } from '../utils/constants'
+
+const GET_CATEGORIES = gql`
+  {
+    gruposProductos {
+      id
+      descripcion
+      productos {
+        id
+        descripcion
+        precio
+        esNuevo
+        orden
+      }
+    }
+  }
+`
+
+export default props => {
+  const { loading, error, data } = useQuery(GET_CATEGORIES)
+  const categoryOnPress = useCallback(
+    grupoProducto => () => {
+      props.onCategorySelected(grupoProducto)
+    },
+    [],
+  )
+  if (error) {
+    return <Error />
+  }
+  return loading ? (
+    <ActivityIndicator size='large' color='#0000ff' />
+  ) : (
+    <View style={[styles.container, props.style]}>
+      {data.gruposProductos.map(grupoProducto => (
+        <TouchableOpacity
+          key={grupoProducto.id}
+          onPress={categoryOnPress(grupoProducto)}
+          style={[styles.categoryContainer]}>
+          <Text style={styles.categoryText}> {grupoProducto.descripcion}</Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  container: {
+    justifyContent: 'center',
+  },
+  categoryContainer: { paddingVertical: 12 },
+  categoryText: {
+    fontFamily: fontFamily.goboldBold,
+    fontSize: 13,
+    textAlign: 'center',
+  },
+  selected: {},
+})

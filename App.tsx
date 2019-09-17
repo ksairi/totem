@@ -7,9 +7,10 @@ import { ActivityIndicator } from 'react-native'
 import AppNavigationContainer from './src/navigation/AppNavigationContainer'
 import NavigationService from './src/navigation/NavigationService'
 import { fontFamily } from './src/utils/constants'
+import { getMainServerUrl } from './src/utils/functions'
 
 const client = new ApolloClient({
-  uri: 'http://10.0.2.2:4000',
+  uri: getMainServerUrl(),
 })
 
 export default () => {

@@ -14,16 +14,17 @@ import {
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import { fontFamily } from '../utils/constants'
+
+import { getImageUrl } from '../utils/functions'
 import Error from './../components/Error'
 
 const GET_DESTACADOS = gql`
   {
     destacados {
       id
-      nombre
-      urlFoto
-      productoAVender {
-        nombre
+      descripcion
+      grupoProducto {
+        descripcion
       }
     }
   }
@@ -62,11 +63,13 @@ const showDestacados = (destacados, navigation) => {
         <Header style={{ flex: 0.5 }} />
         <TouchableOpacity
           key={destacado.id}
-          onPress={onPressImg(navigation, destacado.productoAVender.nombre)}
+          onPress={onPressImg(navigation, destacado.grupoProducto.descripcion)}
           style={styles.imgContainer}>
           <ImageBackground
             style={styles.img}
-            source={{ uri: destacado.urlFoto }}>
+            source={{
+              uri: getImageUrl(destacado.id, destacado.descripcion, 'png'),
+            }}>
             <Image
               style={{
                 width: 75,
