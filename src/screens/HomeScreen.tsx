@@ -2,6 +2,7 @@ import { useQuery } from '@apollo/react-hooks'
 import { gql } from 'apollo-boost'
 import React, { useCallback, useState } from 'react'
 import { Dimensions, Image, StyleSheet, Text, View } from 'react-native'
+import Cart from '../components/Cart'
 import Categories from '../components/Categories'
 import Divider from '../components/Divider'
 import Header from '../components/Header'
@@ -19,8 +20,26 @@ const GET_PROMOTIONS = gql`
   }
 `
 
+const GET_CART_ITEMS = gql`
+  {
+    cartItems @client {
+      id
+      qty
+      description
+      cookedState
+      bread
+      addons
+    }
+  }
+`
+
 export default () => {
-  const { loading, data } = useQuery(GET_PROMOTIONS)
+  const { loading: loadinPromotions, data: promotionsData } = useQuery(
+    GET_PROMOTIONS,
+  )
+  const { loading: loadinCartItems, data: cartItemsData } = useQuery(
+    GET_CART_ITEMS,
+  )
   const [categorySelected, setCategorySelected] = useState(null)
 
   const categoryOnPress = useCallback(
@@ -57,7 +76,7 @@ export default () => {
           </View>
         )}
       </View>
-      {!categorySelected && !loading && data && (
+      {!categorySelected && !loadinPromotions && promotionsData && (
         <View>
           <Text
             style={{
@@ -71,12 +90,37 @@ export default () => {
             style={{ width: Dimensions.get('window').width, height: 25 }}
             source={require('../../assets/imgs/footer.png')}
           />
-          <Promotions data={data.promociones} />
+          <Promotions data={promotionsData.promociones} />
           <Image
             style={{ width: Dimensions.get('window').width, height: 5 }}
             source={require('../../assets/imgs/header.jpg')}
           />
         </View>
+      )}
+      {!loadinCartItems && cartItemsData.cartItems.length > 0 ? (
+        <>
+          <Text
+            style={{
+              fontFamily: fontFamily.goboldBold,
+              fontSize: 19,
+              paddingHorizontal: commonStyles.commonHPadding,
+            }}>
+            TU PEDIDO
+          </Text>
+          <Image
+            style={{ width: Dimensions.get('window').width, height: 25 }}
+            source={require('../../assets/imgs/footer.png')}
+          />
+          <Cart style={{ flex: 0.6 }} cartItems={cartItemsData.cartItems} />
+          <Image
+            style={{ width: Dimensions.get('window').width, height: 5 }}
+            source={require('../../assets/imgs/header.jpg')}
+          />
+        </>
+      ) : (
+        <Text style={{ fontFamily: fontFamily.fontanaLight }}>
+          Pedido Vacío
+        </Text>
       )}
     </>
   )

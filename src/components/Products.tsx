@@ -1,45 +1,70 @@
-import React from 'react'
-import { Image, ImageBackground, StyleSheet, Text, View } from 'react-native'
+import { useMutation } from '@apollo/react-hooks'
+import gql from 'graphql-tag'
+import React, { useCallback } from 'react'
+import {
+  Image,
+  ImageBackground,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import { fontFamily } from '../utils/constants'
 import { getImageUrl } from '../utils/functions'
+
+const ADD_CART_ITEM = gql`
+  mutation AddCartItem($productId: Int!, $description: Int!, $qty: Int) {
+    addCartItem(productId: $productId, description: $description, qty: $qty)
+      @client
+  }
+`
 
 export default props => {
   if (!props.products) {
     return null
   }
+  const [addCartItem] = useMutation(ADD_CART_ITEM)
+  const addCartItemCallback = useCallback(
+    (productId, description) => () => {
+      addCartItem({ variables: { productId, description, qty: 1 } })
+    },
+    [],
+  )
   return (
-    <View style={[styles.container, props.style]}>
-      {props.products.map(product => (
-        <TouchableOpacity
-          key={product.id}
-          //onPress={callback}
-          style={[styles.productContainer]}>
-          <View style={{ flexDirection: 'row', flex: 1, paddingBottom: 35 }}>
-            <View style={{ flex: 1.4 }}>
-              {product.esNuevo && (
-                <Image
-                  style={{ height: 50, width: 50 }}
-                  source={require('../../assets/imgs/newProduct.png')}
-                />
-              )}
+    <ScrollView style={[props.style]}>
+      <View style={[styles.container]}>
+        {props.products.map(product => (
+          <TouchableOpacity
+            key={product.id}
+            onPress={addCartItemCallback(product.id, product.descripcion)}
+            style={[styles.productContainer]}>
+            <View style={{ flexDirection: 'row', flex: 1, paddingBottom: 35 }}>
+              <View style={{ flex: 1.4 }}>
+                {product.esNuevo && (
+                  <Image
+                    style={{ height: 50, width: 50 }}
+                    source={require('../../assets/imgs/newProduct.png')}
+                  />
+                )}
+              </View>
+              <ImageBackground
+                style={styles.priceBackground}
+                source={require('../../assets/imgs/priceBg.png')}>
+                <Text style={styles.priceText}> ${product.precio}</Text>
+              </ImageBackground>
             </View>
-            <ImageBackground
-              style={styles.priceBackground}
-              source={require('../../assets/imgs/priceBg.png')}>
-              <Text style={styles.priceText}> ${product.precio}</Text>
-            </ImageBackground>
-          </View>
-          <Image
-            style={styles.productImage}
-            source={{
-              uri: getImageUrl(product.id, product.descripcion, 'png'),
-            }}
-          />
-          <Text style={styles.descriptionText}> {product.descripcion}</Text>
-        </TouchableOpacity>
-      ))}
-    </View>
+            <Image
+              style={styles.productImage}
+              source={{
+                uri: getImageUrl(product.id, product.descripcion, 'png'),
+              }}
+            />
+            <Text style={styles.descriptionText}> {product.descripcion}</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+    </ScrollView>
   )
 }
 
