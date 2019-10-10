@@ -4,5 +4,5 @@ export const fontFamily = {
   goboldBold: 'gobold-bold',
 }
 export const commonStyles = {
-  commonHPadding: 20,
+  commonHPadding: 10,
 }

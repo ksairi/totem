@@ -1,8 +1,9 @@
 import { useMutation } from '@apollo/react-hooks'
 import { gql } from 'apollo-boost'
 import React, { useCallback } from 'react'
-import { Image, StyleSheet, Text, View } from 'react-native'
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
+import { fontFamily } from '../utils/constants'
 
 const UPDATE_CART_ITEM_QTY = gql`
   mutation UpdateCartItem(
@@ -25,9 +26,16 @@ const REMOVE_CART_ITEM = gql`
   }
 `
 
+const CANCEL_CART = gql`
+  mutation CancelCart {
+    cancelCart @client
+  }
+`
+
 export default props => {
   const [updateCartItem] = useMutation(UPDATE_CART_ITEM_QTY)
   const [removeCartItem] = useMutation(REMOVE_CART_ITEM)
+  const [cancelCart] = useMutation(CANCEL_CART)
   const updateCartItemCallback = useCallback(
     cartItem => () => {
       updateCartItem({
@@ -47,46 +55,121 @@ export default props => {
     },
     [],
   )
+  const totalCart = props.cartItems.reduce(
+    (acc, curr) => acc + curr.price * curr.qty,
+    0,
+  )
+  const cancelCartCallback = useCallback(() => {
+    cancelCart()
+  }, [])
   return (
     <View style={[styles.container, props.style]}>
-      {props.cartItems &&
-        props.cartItems.map(cartItem => (
-          <View key={cartItem.id} style={[styles.cartItemContainer]}>
-            {cartItem.qty && (
+      <ScrollView style={{ flex: 3, marginRight: 5 }}>
+        {props.cartItems &&
+          props.cartItems.map(cartItem => (
+            <View key={cartItem.id} style={[styles.cartItemContainer]}>
+              {cartItem.qty && (
+                <TouchableOpacity
+                  onPress={updateCartItemCallback({
+                    ...cartItem,
+                    qty: cartItem.qty - 1,
+                  })}>
+                  <Image
+                    style={{ width: 15, height: 15, marginTop: 2 }}
+                    source={require('../../assets/imgs/buttonMinus.png')}
+                  />
+                </TouchableOpacity>
+              )}
+
+              <Text
+                style={{
+                  paddingHorizontal: 5,
+                  fontFamily: fontFamily.goboldBold,
+                  fontSize: 12,
+                }}>
+                {cartItem.qty}
+              </Text>
               <TouchableOpacity
                 onPress={updateCartItemCallback({
                   ...cartItem,
-                  qty: cartItem.qty - 1,
+                  qty: cartItem.qty + 1,
                 })}>
                 <Image
-                  style={{ width: 30, height: 30 }}
-                  source={require('../../assets/imgs/buttonMinus.png')}
+                  style={{
+                    width: 15,
+                    height: 15,
+                    marginRight: 10,
+                    marginTop: 2,
+                  }}
+                  source={require('../../assets/imgs/buttonPlus.png')}
                 />
               </TouchableOpacity>
-            )}
+              <View style={{ flexDirection: 'row' }}>
+                <Text style={[styles.cartItemDetails, styles.fixWidth]}>
+                  {cartItem.description}
+                </Text>
+                <Text> </Text>
+                <Text style={styles.cartItemDetails}>
+                  (${cartItem.price * cartItem.qty})
+                </Text>
+              </View>
 
-            <Text>{cartItem.qty}</Text>
-            <TouchableOpacity
-              onPress={updateCartItemCallback({
-                ...cartItem,
-                qty: cartItem.qty + 1,
-              })}>
-              <Image
-                style={{ width: 30, height: 30 }}
-                source={require('../../assets/imgs/buttonPlus.png')}
-              />
-            </TouchableOpacity>
-            <Text>{cartItem.description}</Text>
-            {cartItem.cookedState && (
-              <Text>COCCION: {cartItem.cookedState}</Text>
-            )}
-            {cartItem.bread && <Text>PAN: {cartItem.bread}</Text>}
-            {cartItem.addons && <Text>AGREGADO: {cartItem.bread}</Text>}
-            <TouchableOpacity onPress={removeCartIemCallback(cartItem.id)}>
-              <Text>X</Text>
-            </TouchableOpacity>
-          </View>
-        ))}
+              {cartItem.cookedState && (
+                <Text style={[styles.cartItemDetails, styles.fixWidth]}>
+                  COCCION: {cartItem.cookedState}
+                </Text>
+              )}
+              {cartItem.bread && (
+                <Text style={[styles.cartItemDetails, styles.fixWidth]}>
+                  PAN: {cartItem.bread}
+                </Text>
+              )}
+              {cartItem.addons && (
+                <Text style={[styles.cartItemDetails, styles.fixWidth]}>
+                  AGREGADO: {cartItem.bread}
+                </Text>
+              )}
+              <TouchableOpacity onPress={removeCartIemCallback(cartItem.id)}>
+                <Text
+                  style={[
+                    {
+                      marginLeft: 20,
+                      color: 'red',
+                    },
+                    styles.cartItemDetails,
+                  ]}>
+                  X
+                </Text>
+              </TouchableOpacity>
+            </View>
+          ))}
+      </ScrollView>
+      <View
+        style={{
+          flex: 0.3,
+        }}>
+        <Text
+          style={{
+            fontFamily: fontFamily.goboldBold,
+            fontSize: 20,
+          }}>
+          = {totalCart}
+        </Text>
+        <View style={{ flexDirection: 'row', left: -30, marginTop: 10 }}>
+          <TouchableOpacity onPress={cancelCartCallback}>
+            <Image
+              style={[{ width: 50, height: 30 }, styles.leftRounded]}
+              source={require('../../assets/imgs/cancelCart.png')}
+            />
+          </TouchableOpacity>
+          <TouchableOpacity>
+            <Image
+              style={[{ width: 70, height: 30 }, styles.rightRounded]}
+              source={require('../../assets/imgs/payCart.png')}
+            />
+          </TouchableOpacity>
+        </View>
+      </View>
     </View>
   )
 }
@@ -94,6 +177,24 @@ export default props => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    flexDirection: 'row',
+    paddingBottom: 10,
   },
-  cartItemContainer: { marginRight: 5, flexDirection: 'row' },
+  cartItemContainer: { flexDirection: 'row' },
+  fixWidth: {
+    width: 100,
+    flexWrap: 'wrap',
+  },
+  cartItemDetails: {
+    fontFamily: fontFamily.goboldBold,
+    fontSize: 16,
+  },
+  leftRounded: {
+    borderBottomLeftRadius: 10,
+    borderTopLeftRadius: 10,
+  },
+  rightRounded: {
+    borderBottomRightRadius: 10,
+    borderTopRightRadius: 10,
+  },
 })

@@ -14,9 +14,18 @@ import { fontFamily } from '../utils/constants'
 import { getImageUrl } from '../utils/functions'
 
 const ADD_CART_ITEM = gql`
-  mutation AddCartItem($productId: Int!, $description: Int!, $qty: Int) {
-    addCartItem(productId: $productId, description: $description, qty: $qty)
-      @client
+  mutation AddCartItem(
+    $productId: Int!
+    $description: Int!
+    $qty: Int
+    $price: Int
+  ) {
+    addCartItem(
+      productId: $productId
+      description: $description
+      qty: $qty
+      price: $price
+    ) @client
   }
 `
 
@@ -26,8 +35,8 @@ export default props => {
   }
   const [addCartItem] = useMutation(ADD_CART_ITEM)
   const addCartItemCallback = useCallback(
-    (productId, description) => () => {
-      addCartItem({ variables: { productId, description, qty: 1 } })
+    (productId, description, price) => () => {
+      addCartItem({ variables: { productId, description, qty: 1, price } })
     },
     [],
   )
@@ -37,13 +46,17 @@ export default props => {
         {props.products.map(product => (
           <TouchableOpacity
             key={product.id}
-            onPress={addCartItemCallback(product.id, product.descripcion)}
+            onPress={addCartItemCallback(
+              product.id,
+              product.descripcion,
+              product.precio,
+            )}
             style={[styles.productContainer]}>
-            <View style={{ flexDirection: 'row', flex: 1, paddingBottom: 35 }}>
-              <View style={{ flex: 1.4 }}>
+            <View style={{ flexDirection: 'row', flex: 1, paddingBottom: 25 }}>
+              <View style={{ flex: 1.4, bottom: -40 }}>
                 {product.esNuevo && (
                   <Image
-                    style={{ height: 50, width: 50 }}
+                    style={{ height: 45, width: 45 }}
                     source={require('../../assets/imgs/newProduct.png')}
                   />
                 )}
@@ -70,7 +83,7 @@ export default props => {
 
 const styles = StyleSheet.create({
   container: {
-    justifyContent: 'flex-start',
+    justifyContent: 'center',
     flexDirection: 'row',
     flexWrap: 'wrap',
   },
@@ -78,7 +91,7 @@ const styles = StyleSheet.create({
   productContainer: {
     paddingVertical: 20,
     alignItems: 'center',
-    paddingHorizontal: 5,
+    paddingLeft: 10,
   },
 
   priceText: {
@@ -91,9 +104,11 @@ const styles = StyleSheet.create({
   },
   descriptionText: {
     fontFamily: fontFamily.fontanaLight,
-    fontSize: 15,
+    fontSize: 13,
     textAlign: 'center',
     paddingTop: 10,
+    width: 100,
+    flexWrap: 'wrap',
   },
   priceBackground: {
     height: 32,

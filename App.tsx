@@ -17,7 +17,6 @@ const data = {
   cartItems: [],
 }
 inMemoryCache.writeData({ data })
-
 const client = new ApolloClient({
   uri: getMainServerUrl(),
   cache: inMemoryCache,
@@ -29,6 +28,7 @@ const client = new ApolloClient({
           productId,
           qty,
           description,
+          price,
           cookedState = null,
           bread = null,
           addons = null,
@@ -45,6 +45,7 @@ const client = new ApolloClient({
               cookedState
               bread
               addons
+              price
             }
           }
         `
@@ -71,6 +72,7 @@ const client = new ApolloClient({
             cookedState,
             bread,
             addons,
+            price,
             __typename: 'CartItem',
           }
           // tslint:disable-next-line: no-shadowed-variable
@@ -153,6 +155,14 @@ const client = new ApolloClient({
         // tslint:disable-next-line: no-shadowed-variable
         const data = {
           cartItems: updatedCartItems,
+        }
+        cache.writeData({ data })
+        return null
+      },
+      cancelCart: (_, __, { cache }) => {
+        // tslint:disable-next-line: no-shadowed-variable
+        const data = {
+          cartItems: [],
         }
         cache.writeData({ data })
         return null

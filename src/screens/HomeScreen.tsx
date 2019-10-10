@@ -29,15 +29,16 @@ const GET_CART_ITEMS = gql`
       cookedState
       bread
       addons
+      price
     }
   }
 `
 
 export default () => {
-  const { loading: loadinPromotions, data: promotionsData } = useQuery(
+  const { loading: loadingPromotions, data: promotionsData } = useQuery(
     GET_PROMOTIONS,
   )
-  const { loading: loadinCartItems, data: cartItemsData } = useQuery(
+  const { loading: loadingCartItems, data: cartItemsData } = useQuery(
     GET_CART_ITEMS,
   )
   const [categorySelected, setCategorySelected] = useState(null)
@@ -67,7 +68,11 @@ export default () => {
         <Divider style={{ flex: 0.02, height: 250 }} />
         {categorySelected ? (
           <Products
-            style={{ flex: 1, top: -120, paddingHorizontal: 10 }}
+            style={{
+              flex: 1,
+              top: -120,
+              height: 400,
+            }}
             products={categorySelected.productos}
           />
         ) : (
@@ -76,7 +81,7 @@ export default () => {
           </View>
         )}
       </View>
-      {!categorySelected && !loadinPromotions && promotionsData && (
+      {!categorySelected && !loadingPromotions && promotionsData ? (
         <View>
           <Text
             style={{
@@ -96,8 +101,7 @@ export default () => {
             source={require('../../assets/imgs/header.jpg')}
           />
         </View>
-      )}
-      {!loadinCartItems && cartItemsData.cartItems.length > 0 ? (
+      ) : (
         <>
           <Text
             style={{
@@ -111,16 +115,35 @@ export default () => {
             style={{ width: Dimensions.get('window').width, height: 25 }}
             source={require('../../assets/imgs/footer.png')}
           />
-          <Cart style={{ flex: 0.6 }} cartItems={cartItemsData.cartItems} />
+        </>
+      )}
+
+      {!loadingCartItems && cartItemsData.cartItems.length > 0 ? (
+        <>
+          <Cart
+            style={{
+              flex: 0.6,
+              paddingHorizontal: commonStyles.commonHPadding,
+              marginTop: 10,
+            }}
+            cartItems={cartItemsData.cartItems}
+          />
           <Image
             style={{ width: Dimensions.get('window').width, height: 5 }}
             source={require('../../assets/imgs/header.jpg')}
           />
         </>
       ) : (
-        <Text style={{ fontFamily: fontFamily.fontanaLight }}>
-          Pedido Vacío
-        </Text>
+        categorySelected && (
+          <Text
+            style={{
+              fontFamily: fontFamily.fontanaSemibold,
+              alignSelf: 'center',
+              padding: 20,
+            }}>
+            Pedido Vacío
+          </Text>
+        )
       )}
     </>
   )
