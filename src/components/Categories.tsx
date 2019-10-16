@@ -17,6 +17,25 @@ const GET_CATEGORIES = gql`
         precio
         esNuevo
         orden
+        tiposCocciones {
+          id
+          descripcion
+        }
+        tiposPanes {
+          id
+          descripcion
+          precio
+        }
+        aderezos {
+          id
+          descripcion
+          precio
+        }
+        agregados {
+          id
+          descripcion
+          precio
+        }
       }
     }
   }
@@ -53,7 +72,8 @@ export default props => {
                 height: 2,
                 width: 60,
                 alignSelf: 'center',
-              }}></View>
+              }}
+            />
           )}
         </TouchableOpacity>
       ))}

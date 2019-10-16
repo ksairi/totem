@@ -6,3 +6,7 @@ export const fontFamily = {
 export const commonStyles = {
   commonHPadding: 10,
 }
+
+export const colors = {
+  dim: 'rgba(0,0,0,0.5)',
+}

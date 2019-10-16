@@ -1,5 +1,3 @@
-import { useMutation } from '@apollo/react-hooks'
-import gql from 'graphql-tag'
 import React, { useCallback } from 'react'
 import {
   Image,
@@ -13,30 +11,13 @@ import { TouchableOpacity } from 'react-native-gesture-handler'
 import { fontFamily } from '../utils/constants'
 import { getImageUrl } from '../utils/functions'
 
-const ADD_CART_ITEM = gql`
-  mutation AddCartItem(
-    $productId: Int!
-    $description: Int!
-    $qty: Int
-    $price: Int
-  ) {
-    addCartItem(
-      productId: $productId
-      description: $description
-      qty: $qty
-      price: $price
-    ) @client
-  }
-`
-
 export default props => {
   if (!props.products) {
     return null
   }
-  const [addCartItem] = useMutation(ADD_CART_ITEM)
-  const addCartItemCallback = useCallback(
-    (productId, description, price) => () => {
-      addCartItem({ variables: { productId, description, qty: 1, price } })
+  const showProducDetails = useCallback(
+    (onProductSelected, product) => () => {
+      onProductSelected(product)
     },
     [],
   )
@@ -46,11 +27,7 @@ export default props => {
         {props.products.map(product => (
           <TouchableOpacity
             key={product.id}
-            onPress={addCartItemCallback(
-              product.id,
-              product.descripcion,
-              product.precio,
-            )}
+            onPress={showProducDetails(props.onProductSelected, product)}
             style={[styles.productContainer]}>
             <View style={{ flexDirection: 'row', flex: 1, paddingBottom: 25 }}>
               <View style={{ flex: 1.4, bottom: -40 }}>

@@ -6,10 +6,11 @@ import Cart from '../components/Cart'
 import Categories from '../components/Categories'
 import Divider from '../components/Divider'
 import Header from '../components/Header'
+import ProductDetails from '../components/ProductDetails'
 import Products from '../components/Products'
 import Promotions from '../components/Promotions'
 import Specials from '../components/Specials'
-import { commonStyles, fontFamily } from '../utils/constants'
+import { colors, commonStyles, fontFamily } from '../utils/constants'
 
 const GET_PROMOTIONS = gql`
   {
@@ -42,6 +43,7 @@ export default () => {
     GET_CART_ITEMS,
   )
   const [categorySelected, setCategorySelected] = useState(null)
+  const [selectedProduct, setSelectedProduct] = useState(null)
 
   const categoryOnPress = useCallback(
     grupoProducto => {
@@ -49,8 +51,22 @@ export default () => {
     },
     [categorySelected],
   )
+  const onProductSelected = useCallback(product => {
+    setSelectedProduct(product)
+  }, [])
+
+  const onCancelProductDetails = useCallback(() => {
+    setSelectedProduct(null)
+  }, [])
+  const onContinueProductDetails = useCallback(() => {
+    //setSelectedProductId(null)
+  }, [])
   return (
-    <>
+    <View
+      style={[
+        { flex: 1 },
+        selectedProduct ? { backgroundColor: colors.dim } : {},
+      ]}>
       <Header
         style={{ flex: 1.3 }}
         imageStyle={{ height: 80 }}
@@ -74,6 +90,7 @@ export default () => {
               height: 400,
             }}
             products={categorySelected.productos}
+            onProductSelected={onProductSelected}
           />
         ) : (
           <View style={{ flex: 1, top: -70 }}>
@@ -145,7 +162,16 @@ export default () => {
           </Text>
         )
       )}
-    </>
+
+      {selectedProduct && (
+        <ProductDetails
+          visible={!!selectedProduct}
+          product={selectedProduct}
+          onCancelProductDetails={onCancelProductDetails}
+          onContinueProductDetails={onContinueProductDetails}
+        />
+      )}
+    </View>
   )
 }
 
@@ -155,6 +181,4 @@ const styles = StyleSheet.create({
     flex: 2,
     width: Dimensions.get('window').width,
   },
-  categoryContainer: {},
-  selected: {},
 })
