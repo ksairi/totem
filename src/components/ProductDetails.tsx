@@ -12,17 +12,18 @@ import {
 } from 'react-native'
 import ProductDetailItem from '../components/ProductDetailItem'
 import { fontFamily } from '../utils/constants'
+import { isANumber } from '../utils/functions'
 
 const ADD_CART_ITEM = gql`
   mutation AddCartItem(
     $productId: Int!
     $description: Int!
     $qty: Int
-    $cookingState: string
+    $cookedState: string
     $bread: string
     $seasonings: string
     $addons: string
-    $price: Int
+    $price: Float
   ) {
     addCartItem(
       productId: $productId
@@ -40,17 +41,6 @@ export default props => {
   const [addCartItem] = useMutation(ADD_CART_ITEM)
 
   const [details, setDetails] = useState(null)
-  const onItemSelectedCallback = useCallback(
-    (key, description, price) => () => {
-      let detailsCopy = {}
-      if (details) {
-        detailsCopy = details
-      }
-      const newDetails = { ...detailsCopy, [key]: { description, price } }
-      setDetails(newDetails)
-    },
-    [],
-  )
   const cancelCallback = useCallback(() => {
     props.onCancelProductDetails()
   }, [])
@@ -60,23 +50,54 @@ export default props => {
       variables: {
         productId: props.productId,
         description: props.productDescription,
-        cookingState: details.cookingState,
-        bread: details.bread,
-        seasonings: details.seasonings,
-        addons: details.addons,
+        cookedState: details.cookedState && details.cookedState.description,
+        bread: details.bread && details.bread.description,
+        seasonings: details.seasonings && details.seasonings.description,
+        addons: details.addons && details.addons.description,
         qty: 1,
         price:
-          props.producePrice +
+          props.productPrice +
           (details &&
             Object.values(details).reduce(
-              (acc, curr: any) => acc + curr.price,
-              [],
+              (acc: number, curr: any) =>
+                isANumber(curr.price) ? acc + parseFloat(curr.price) : 0,
+              0,
             )),
       },
     })
 
     props.onContinueProductDetails()
+  }, [details])
+
+  const getModalHeight = useCallback(() => {
+    const qtyProductDetails = [
+      tiposCocciones,
+      tiposPanes,
+      aderezos,
+      agregados,
+    ].filter(detail => detail.length).length
+    return qtyProductDetails * 130
   }, [])
+  const onItemSelectedCallback = useCallback(
+    (productDetailId, description, price) => {
+      setDetails(prevDetails => {
+        let detailsCopy = {}
+        if (prevDetails) {
+          detailsCopy = { ...prevDetails }
+        }
+        const newDetails = {
+          ...detailsCopy,
+          [productDetailId]: {
+            description,
+            price,
+            __typename: productDetailId,
+          },
+        }
+        return newDetails
+      })
+    },
+    [],
+  )
 
   const {
     descripcion,
@@ -87,18 +108,20 @@ export default props => {
   } = props.product
   return (
     <Modal animationType='slide' transparent={true} visible={props.visible}>
-      <View style={[styles.container]}>
+      <View style={[styles.container, { height: getModalHeight() }]}>
         <ScrollView style={[props.style]}>
           {tiposCocciones && tiposCocciones.length > 0 && (
             <View style={styles.detailsContainer}>
               <ProductDetailItem
-                key='cookingState'
+                key='cookedState'
+                productDetailId='cookedState'
                 priceStyle={{}}
                 itemsStyle={{}}
                 items={tiposCocciones}
                 title={`Cómo querés la cocción de tu ${descripcion}? `}
                 image={require('../../assets/imgs/imgTCocciones.png')}
                 onItemSelected={onItemSelectedCallback}
+                productImageStyle={{ width: 40, height: 41 }}
               />
             </View>
           )}
@@ -106,78 +129,93 @@ export default props => {
             <View style={styles.detailsContainer}>
               <ProductDetailItem
                 key='bread'
+                productDetailId='bread'
                 priceStyle={{}}
                 itemsStyle={{}}
                 items={tiposPanes}
                 title='Qué tipo de pan querés en tu pedido?'
                 image={require('../../assets/imgs/imgTPanes.png')}
+                onItemSelected={onItemSelectedCallback}
+                productImageStyle={{ width: 48, height: 44 }}
               />
             </View>
           )}
           {aderezos.length > 0 && (
             <View style={styles.detailsContainer}>
               <ProductDetailItem
+                multiselect
                 key='seasonings'
+                productDetailId='seasonings'
                 priceStyle={{}}
                 itemsStyle={{}}
                 items={aderezos}
                 free
                 title='Querés ponerle un aderezo?'
                 image={require('../../assets/imgs/imgAderezos.png')}
+                onItemSelected={onItemSelectedCallback}
+                productImageStyle={{ width: 40, height: 54 }}
+                none='Sin Aderezo'
               />
             </View>
           )}
           {agregados.length > 0 && (
             <View style={styles.detailsContainer}>
               <ProductDetailItem
+                multiselect
                 key='addons'
+                productDetailId='addons'
                 priceStyle={{}}
                 itemsStyle={{}}
                 items={agregados}
                 title='Querés sumar algún agregado?'
                 image={require('../../assets/imgs/imgAgregados.png')}
+                onItemSelected={onItemSelectedCallback}
+                productImageStyle={{
+                  width: 43,
+                  height: 44,
+                }}
               />
             </View>
           )}
         </ScrollView>
+        <View style={styles.buttonsContainer}>
+          <TouchableOpacity
+            onPress={cancelCallback}
+            style={[styles.backContainer]}>
+            <Text style={styles.back}>VOLVER</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={continueCallback}
+            style={[styles.continueContainer]}>
+            <Text style={styles.continue}>CONTINUAR ></Text>
+          </TouchableOpacity>
+        </View>
       </View>
-      <TouchableOpacity onPress={cancelCallback} style={[styles.back]}>
-        <Text>VOLVER</Text>
-      </TouchableOpacity>
-      <TouchableOpacity onPress={continueCallback} style={[styles.continue]}>
-        <Text>CONTINUAR ></Text>
-      </TouchableOpacity>
     </Modal>
   )
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     borderBottomLeftRadius: 20,
     borderBottomRightRadius: 20,
     borderTopRightRadius: 20,
     borderTopLeftRadius: 20,
     backgroundColor: 'white',
-    width: Dimensions.get('window').width * 0.8,
-    height: Dimensions.get('window').height * 0.8,
-    alignSelf: 'center',
+    width: Dimensions.get('window').width * 0.85,
     marginTop: 20,
+    marginHorizontal: 30,
     borderColor: '#5d1215',
     borderWidth: 10,
   },
 
   detailsContainer: {
-    paddingVertical: 20,
+    paddingVertical: 10,
   },
 
   priceText: {
     fontFamily: fontFamily.goboldBold,
     fontSize: 11,
-  },
-  productImage: {
-    height: 75,
-    width: 109,
   },
   descriptionText: {
     fontFamily: fontFamily.fontanaLight,
@@ -194,6 +232,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flex: 1,
   },
-  back: {},
-  continue: {},
+  buttonsContainer: {
+    flexDirection: 'row',
+  },
+  backContainer: {
+    flex: 1,
+    backgroundColor: '#efc33e',
+    borderBottomLeftRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 30,
+  },
+  continueContainer: {
+    flex: 2,
+    backgroundColor: '#3f0913',
+    borderBottomRightRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 30,
+  },
+  back: { fontFamily: fontFamily.goboldBold, color: 'white', fontSize: 16 },
+  continue: { fontFamily: fontFamily.goboldBold, color: 'white', fontSize: 16 },
 })

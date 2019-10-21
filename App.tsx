@@ -31,6 +31,7 @@ const client = new ApolloClient({
           price,
           cookedState = null,
           bread = null,
+          seasonings = null,
           addons = null,
         },
         { cache },
@@ -46,6 +47,7 @@ const client = new ApolloClient({
               bread
               addons
               price
+              seasonings
             }
           }
         `
@@ -73,6 +75,7 @@ const client = new ApolloClient({
             bread,
             addons,
             price,
+            seasonings,
             __typename: 'CartItem',
           }
           // tslint:disable-next-line: no-shadowed-variable
@@ -93,6 +96,8 @@ const client = new ApolloClient({
           cookedState = null,
           bread = null,
           addons = null,
+          price = null,
+          seasonings = null,
           __typename = null,
         },
         { cache },
@@ -103,9 +108,11 @@ const client = new ApolloClient({
               id
               qty
               description
+              price
               cookedState
               bread
               addons
+              seasonings
               __typename
             }
           }
@@ -122,6 +129,8 @@ const client = new ApolloClient({
             cookedState,
             bread,
             addons,
+            seasonings,
+            price,
             __typename,
           }
 
@@ -144,6 +153,8 @@ const client = new ApolloClient({
               cookedState
               bread
               addons
+              price
+              seasonings
             }
           }
         `

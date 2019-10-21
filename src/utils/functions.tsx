@@ -20,3 +20,5 @@ export const getImageUrl = (id: number, name: string, ext: string) =>
     .concat(id.toString())
     .concat('.')
     .concat(ext)
+
+export const isANumber = (num: string) => !isNaN(parseInt(num, 10))

@@ -67,80 +67,88 @@ export default props => {
       <ScrollView style={{ flex: 3, marginRight: 5 }}>
         {props.cartItems &&
           props.cartItems.map(cartItem => (
-            <View key={cartItem.id} style={[styles.cartItemContainer]}>
-              {cartItem.qty && (
+            <View key={cartItem.id}>
+              <View key={cartItem.id} style={[styles.cartItemContainer]}>
+                {cartItem.qty && (
+                  <TouchableOpacity
+                    onPress={updateCartItemCallback({
+                      ...cartItem,
+                      qty: cartItem.qty - 1,
+                    })}>
+                    <Image
+                      style={{ width: 15, height: 15, marginTop: 2 }}
+                      source={require('../../assets/imgs/buttonMinus.png')}
+                    />
+                  </TouchableOpacity>
+                )}
+
+                <Text
+                  style={{
+                    paddingHorizontal: 5,
+                    fontFamily: fontFamily.goboldBold,
+                    fontSize: 12,
+                  }}>
+                  {cartItem.qty}
+                </Text>
                 <TouchableOpacity
                   onPress={updateCartItemCallback({
                     ...cartItem,
-                    qty: cartItem.qty - 1,
+                    qty: cartItem.qty + 1,
                   })}>
                   <Image
-                    style={{ width: 15, height: 15, marginTop: 2 }}
-                    source={require('../../assets/imgs/buttonMinus.png')}
+                    style={{
+                      width: 15,
+                      height: 15,
+                      marginRight: 10,
+                      marginTop: 2,
+                    }}
+                    source={require('../../assets/imgs/buttonPlus.png')}
                   />
                 </TouchableOpacity>
-              )}
-
-              <Text
-                style={{
-                  paddingHorizontal: 5,
-                  fontFamily: fontFamily.goboldBold,
-                  fontSize: 12,
-                }}>
-                {cartItem.qty}
-              </Text>
-              <TouchableOpacity
-                onPress={updateCartItemCallback({
-                  ...cartItem,
-                  qty: cartItem.qty + 1,
-                })}>
-                <Image
-                  style={{
-                    width: 15,
-                    height: 15,
-                    marginRight: 10,
-                    marginTop: 2,
-                  }}
-                  source={require('../../assets/imgs/buttonPlus.png')}
-                />
-              </TouchableOpacity>
-              <View style={{ flexDirection: 'row' }}>
-                <Text style={[styles.cartItemDetails, styles.fixWidth]}>
-                  {cartItem.description}
-                </Text>
-                <Text> </Text>
-                <Text style={styles.cartItemDetails}>
-                  (${cartItem.price * cartItem.qty})
-                </Text>
+                <View style={{ flexDirection: 'row' }}>
+                  <Text style={[styles.cartItemDetails, styles.description]}>
+                    {cartItem.description}
+                  </Text>
+                  <Text> </Text>
+                  <Text style={styles.cartItemDetails}>
+                    (${cartItem.price * cartItem.qty})
+                  </Text>
+                </View>
+                <TouchableOpacity onPress={removeCartIemCallback(cartItem.id)}>
+                  <Text
+                    style={[
+                      {
+                        marginLeft: 20,
+                        color: 'red',
+                      },
+                      styles.cartItemDetails,
+                    ]}>
+                    X
+                  </Text>
+                </TouchableOpacity>
               </View>
-
-              {cartItem.cookedState && (
-                <Text style={[styles.cartItemDetails, styles.fixWidth]}>
-                  COCCION: {cartItem.cookedState}
-                </Text>
-              )}
-              {cartItem.bread && (
-                <Text style={[styles.cartItemDetails, styles.fixWidth]}>
-                  PAN: {cartItem.bread}
-                </Text>
-              )}
-              {cartItem.addons && (
-                <Text style={[styles.cartItemDetails, styles.fixWidth]}>
-                  AGREGADO: {cartItem.bread}
-                </Text>
-              )}
-              <TouchableOpacity onPress={removeCartIemCallback(cartItem.id)}>
-                <Text
-                  style={[
-                    {
-                      marginLeft: 20,
-                      color: 'red',
-                    },
-                    styles.cartItemDetails,
-                  ]}>
-                  X
-                </Text>
-              </TouchableOpacity>
+              <View style={styles.productDetails}>
+                {cartItem.cookedState && (
+                  <Text style={[styles.cartItemDetails, styles.fixWidth]}>
+                    COCCION: {cartItem.cookedState}
+                  </Text>
+                )}
+                {cartItem.bread && (
+                  <Text style={[styles.cartItemDetails, styles.fixWidth]}>
+                    PAN: {cartItem.bread}
+                  </Text>
+                )}
+                {cartItem.seasonings && (
+                  <Text style={[styles.cartItemDetails, styles.fixWidth]}>
+                    ADEREZOS(S): {cartItem.seasonings}
+                  </Text>
+                )}
+                {cartItem.addons && (
+                  <Text style={[styles.cartItemDetails, styles.fixWidth]}>
+                    AGREGADO(S): {cartItem.addons}
+                  </Text>
+                )}
+              </View>
             </View>
           ))}
       </ScrollView>
@@ -181,13 +189,17 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
   },
   cartItemContainer: { flexDirection: 'row' },
-  fixWidth: {
+  description: {
     width: 100,
+    flexWrap: 'wrap',
+  },
+  fixWidth: {
+    width: 200,
     flexWrap: 'wrap',
   },
   cartItemDetails: {
     fontFamily: fontFamily.goboldBold,
-    fontSize: 16,
+    fontSize: 12,
   },
   leftRounded: {
     borderBottomLeftRadius: 10,
@@ -197,4 +209,5 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: 10,
     borderTopRightRadius: 10,
   },
+  productDetails: {},
 })

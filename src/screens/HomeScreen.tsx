@@ -31,6 +31,7 @@ const GET_CART_ITEMS = gql`
       bread
       addons
       price
+      seasonings
     }
   }
 `
@@ -45,12 +46,9 @@ export default () => {
   const [categorySelected, setCategorySelected] = useState(null)
   const [selectedProduct, setSelectedProduct] = useState(null)
 
-  const categoryOnPress = useCallback(
-    grupoProducto => {
-      setCategorySelected(grupoProducto)
-    },
-    [categorySelected],
-  )
+  const categoryOnPress = useCallback(grupoProducto => {
+    setCategorySelected(grupoProducto)
+  }, [])
   const onProductSelected = useCallback(product => {
     setSelectedProduct(product)
   }, [])
@@ -60,6 +58,7 @@ export default () => {
   }, [])
   const onContinueProductDetails = useCallback(() => {
     //setSelectedProductId(null)
+    setSelectedProduct(null)
   }, [])
   return (
     <View
@@ -165,6 +164,9 @@ export default () => {
 
       {selectedProduct && (
         <ProductDetails
+          productId={selectedProduct.id}
+          productDescription={selectedProduct.descripcion}
+          productPrice={selectedProduct.precio}
           visible={!!selectedProduct}
           product={selectedProduct}
           onCancelProductDetails={onCancelProductDetails}
