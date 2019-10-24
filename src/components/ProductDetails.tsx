@@ -2,7 +2,6 @@ import { useMutation } from '@apollo/react-hooks'
 import gql from 'graphql-tag'
 import React, { useCallback, useState } from 'react'
 import {
-  Dimensions,
   Modal,
   ScrollView,
   StyleSheet,
@@ -11,7 +10,7 @@ import {
   View,
 } from 'react-native'
 import ProductDetailItem from '../components/ProductDetailItem'
-import { fontFamily } from '../utils/constants'
+import { commonStyles, fontFamily } from '../utils/constants'
 import { isANumber } from '../utils/functions'
 
 const ADD_CART_ITEM = gql`
@@ -108,7 +107,7 @@ export default props => {
   } = props.product
   return (
     <Modal animationType='slide' transparent={true} visible={props.visible}>
-      <View style={[styles.container, { height: getModalHeight() }]}>
+      <View style={[commonStyles.modal, { height: getModalHeight() }]}>
         <ScrollView style={[props.style]}>
           {tiposCocciones && tiposCocciones.length > 0 && (
             <View style={styles.detailsContainer}>
@@ -196,19 +195,6 @@ export default props => {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    borderBottomLeftRadius: 20,
-    borderBottomRightRadius: 20,
-    borderTopRightRadius: 20,
-    borderTopLeftRadius: 20,
-    backgroundColor: 'white',
-    width: Dimensions.get('window').width * 0.85,
-    marginTop: 20,
-    marginHorizontal: 30,
-    borderColor: '#5d1215',
-    borderWidth: 10,
-  },
-
   detailsContainer: {
     paddingVertical: 10,
   },

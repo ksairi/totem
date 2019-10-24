@@ -4,7 +4,7 @@ import React, { useCallback, useState } from 'react'
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import Error from '../components/Error'
-import { fontFamily } from '../utils/constants'
+import { colors, fontFamily } from '../utils/constants'
 
 const GET_CATEGORIES = gql`
   {
@@ -68,7 +68,7 @@ export default props => {
           {categorySelected && categorySelected.id === grupoProducto.id && (
             <View
               style={{
-                backgroundColor: '#5d1215',
+                backgroundColor: colors.selected,
                 height: 2,
                 width: 60,
                 alignSelf: 'center',

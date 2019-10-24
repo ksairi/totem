@@ -5,6 +5,7 @@ import { Dimensions, Image, StyleSheet, Text, View } from 'react-native'
 import Cart from '../components/Cart'
 import Categories from '../components/Categories'
 import Divider from '../components/Divider'
+import FriesDrinksDesserts from '../components/FriesDrinksDesserts'
 import Header from '../components/Header'
 import ProductDetails from '../components/ProductDetails'
 import Products from '../components/Products'
@@ -45,6 +46,7 @@ export default () => {
   )
   const [categorySelected, setCategorySelected] = useState(null)
   const [selectedProduct, setSelectedProduct] = useState(null)
+  const [showFDDscreen, setShowFDDscreen] = useState(false)
 
   const categoryOnPress = useCallback(grupoProducto => {
     setCategorySelected(grupoProducto)
@@ -57,8 +59,8 @@ export default () => {
     setSelectedProduct(null)
   }, [])
   const onContinueProductDetails = useCallback(() => {
-    //setSelectedProductId(null)
     setSelectedProduct(null)
+    setShowFDDscreen(true)
   }, [])
   return (
     <View
@@ -169,6 +171,13 @@ export default () => {
           productPrice={selectedProduct.precio}
           visible={!!selectedProduct}
           product={selectedProduct}
+          onCancelProductDetails={onCancelProductDetails}
+          onContinueProductDetails={onContinueProductDetails}
+        />
+      )}
+      {showFDDscreen && (
+        <FriesDrinksDesserts
+          visible={!!showFDDscreen}
           onCancelProductDetails={onCancelProductDetails}
           onContinueProductDetails={onContinueProductDetails}
         />
