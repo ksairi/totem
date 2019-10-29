@@ -39,7 +39,12 @@ const ADD_CART_ITEM = gql`
 export default props => {
   const [addCartItem] = useMutation(ADD_CART_ITEM)
 
-  const [details, setDetails] = useState(null)
+  const [details, setDetails] = useState({
+    cookedState: null,
+    bread: null,
+    addons: null,
+    seasonings: null,
+  })
   const cancelCallback = useCallback(() => {
     props.onCancelProductDetails()
   }, [])
@@ -59,7 +64,9 @@ export default props => {
           (details &&
             Object.values(details).reduce(
               (acc: number, curr: any) =>
-                isANumber(curr.price) ? acc + parseFloat(curr.price) : 0,
+                curr && isANumber(curr.price)
+                  ? acc + parseFloat(curr.price)
+                  : 0,
               0,
             )),
       },
