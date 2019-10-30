@@ -4,7 +4,7 @@
     "typecheck": "tsc --noUnusedLocals && rm -rf dist",
     "lint": "tslint --project tsconfig.json -c tslint.commit.json --fix",
     "start": "expo start",
-    "android": "open 'rndebugger://set-debugger-loc?host=localhost&port=19001' && expo start --android & cd ~/Library/Android/sdk/emulator && ./emulator @Tab_A_2017_API_27 && cd -",
+    "android": "expo start --android & cd ~/Library/Android/sdk/emulator && ./emulator @Tab_A_2017_API_27 && cd -",
     "ios": "open 'rndebugger://set-debugger-loc?host=localhost&port=19001' && expo start --ios",
     "web": "expo start --web",
     "eject": "expo eject"

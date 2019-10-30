@@ -11,51 +11,79 @@ import {
   View,
 } from 'react-native'
 import Error from '../components/Error'
-import { colors, fontFamily } from '../utils/constants'
+import { colors, commonStyles, fontFamily } from '../utils/constants'
 import { getImageUrl } from '../utils/functions'
 
 const GET_DRINKS = gql`
   {
-    bebidas {
+    tipoBebidas {
       id
       descripcion
-      precio
-      tamanios {
+      bebidas {
         id
         descripcion
-        precio
+        tamanios {
+          tamanioId
+          precio
+        }
       }
     }
   }
 `
+// const GET_SIZES = gql`
+//   {
+//     tamanios {
+//       id
+//       descripcion
+//     }
+//   }
+// `
 export default () => {
   const { loading, error, data } = useQuery(GET_DRINKS)
-  const [selectedFries, setSelectedFries] = useState({
-    fries: { id: null },
-    addon: { id: null },
+  // const {
+  //   loading: loadingSizes,
+  //   error: sizesError,
+  //   data: sizesData,
+  // } = useQuery(GET_SIZES)
+  const [selectedDrink, setSelectedDrink] = useState({
+    type: { id: null, bebidas: [] },
+    drink: { id: null, tamanios: [] },
+    size: { id: null },
   })
-  const onFriesSelect = useCallback(
-    (friesItem, addonItem) => () => {
-      if (addonItem) {
-        setSelectedFries({ ...selectedFries, addon: addonItem })
+  const onDrinkSelect = useCallback(
+    (type, drink, size) => () => {
+      if (type) {
+        // tslint:disable-next-line: no-shadowed-variable
+        setSelectedDrink(selectedDrink => ({
+          ...selectedDrink,
+          type,
+        }))
       }
-      setSelectedFries({ ...selectedFries, fries: friesItem })
+      if (drink) {
+        // tslint:disable-next-line: no-shadowed-variable
+        setSelectedDrink(selectedDrink => ({
+          ...selectedDrink,
+          drink,
+        }))
+      }
+      if (size) {
+        // tslint:disable-next-line: no-shadowed-variable
+        setSelectedDrink(selectedDrink => ({
+          ...selectedDrink,
+          size,
+        }))
+      }
     },
     [],
   )
-  const friesAddons =
-    data && data.bebidas
-      ? new Set<string>(
-          [].concat.apply(
-            [],
-            data.papasFritas.map(fries =>
-              fries.agregados.map(({ id, descripcion, precio }) =>
-                JSON.stringify({ id, descripcion, precio }),
-              ),
-            ),
-          ),
-        )
-      : new Set<string>()
+  const getDrinksBySelectedType = useCallback(
+    () => (selectedDrink.type.id ? selectedDrink.type.bebidas : []),
+    [],
+  )
+  const getSizesBySelectedDrink = useCallback(
+    () => (selectedDrink.drink.id ? selectedDrink.drink.tamanios : []),
+    [],
+  )
 
   if (loading) {
     return <ActivityIndicator />
@@ -65,30 +93,22 @@ export default () => {
   }
   return (
     <View style={styles.container}>
-      <View style={styles.titleContainer}>
-        <Text style={styles.title}>QUERÉS SUMAR PAPAS A TU PEDIDO?</Text>
-      </View>
-      <View style={styles.itemsImagesContainer}>
-        {data && data.bebidas ? (
-          data.bebidas.map(item => (
+      <Text style={styles.title}>CON QUÉ BEBIDA VAS A ACOMPAÑARLO?</Text>
+      <View style={styles.drinksSelection}>
+        {data && data.tipoBebidas ? (
+          data.tipoBebidas.map(tipoBebida => (
             <TouchableOpacity
-              key={item.id}
-              onPress={onFriesSelect(item, null)}
+              key={tipoBebida.id}
+              onPress={onDrinkSelect(tipoBebida, null, null)}
               style={[styles.itemContainer]}>
-              <Image
-                style={styles.friesImage}
-                source={{
-                  uri: getImageUrl(item.id, item.descripcion, 'png'),
-                }}
-              />
               <Text
                 style={[
-                  styles.friesName,
-                  selectedFries.fries.id === item.id
-                    ? styles.selectedFries
+                  styles.typeName,
+                  selectedDrink.type.id === tipoBebida.id
+                    ? styles.selectedType
                     : null,
                 ]}>
-                {item.descripcion}
+                {tipoBebida.descripcion}
               </Text>
             </TouchableOpacity>
           ))
@@ -96,30 +116,55 @@ export default () => {
           <ActivityIndicator />
         )}
       </View>
-      <View style={styles.itemsImagesContainer}>
-        {friesAddons.size > 0 ? (
-          Array.from(friesAddons).map(str => {
-            const addonItem = JSON.parse(str)
-            return (
+      <View style={styles.drinksContainer}>
+        {getDrinksBySelectedType().map(drink => {
+          return (
+            <>
               <TouchableOpacity
-                key={addonItem.id}
-                onPress={onFriesSelect(null, addonItem)}
+                key={drink.id}
+                onPress={onDrinkSelect(null, drink, null)}
+                style={[
+                  styles.itemContainer,
+                  selectedDrink.drink.id === drink.id
+                    ? styles.selectedDrink
+                    : null,
+                ]}>
+                <Image
+                  style={styles.drinkImage}
+                  source={{
+                    uri: getImageUrl(drink.id, drink.descripcion, 'png'),
+                  }}
+                />
+              </TouchableOpacity>
+              <Text>Seleccioná tu opción</Text>
+            </>
+          )
+        })}
+      </View>
+      <View style={styles.sizesContainer}>
+        {getSizesBySelectedDrink().map(size => {
+          return (
+            <>
+              <TouchableOpacity
+                key={size.id}
+                onPress={onDrinkSelect(null, null, size)}
                 style={[styles.itemContainer]}>
-                <Text style={styles.addon}>{addonItem.description}</Text>
+                <Image
+                  style={styles.drinkImage}
+                  source={{
+                    uri: getImageUrl(size.id, size.descripcion, 'png'),
+                  }}
+                />
                 <View>
-                  {selectedFries.addon.id === addonItem.id && (
-                    <View
-                      style={[styles.selected, styles.selectedAddOnFries]}
-                    />
+                  {selectedDrink.size.id === size.id && (
+                    <View style={styles.selectedSize} />
                   )}
-                  <Text style={styles.price}>+${addonItem.precio}</Text>
                 </View>
               </TouchableOpacity>
-            )
-          })
-        ) : (
-          <ActivityIndicator />
-        )}
+              <Text>Seleccioná tu tamaño</Text>
+            </>
+          )
+        })}
       </View>
     </View>
   )
@@ -128,55 +173,60 @@ export default () => {
 const styles = StyleSheet.create({
   container: {
     justifyContent: 'flex-start',
+    padding: commonStyles.commonHPadding,
+  },
+  drinksSelection: {
+    flexDirection: 'row',
+  },
+  drinksContainer: {
+    flexDirection: 'row',
+  },
+  sizesContainer: {
+    flexDirection: 'row',
+  },
+  addonsContainer: {
+    flex: 2,
     flexDirection: 'row',
     flexWrap: 'wrap',
-    paddingLeft: 15,
-  },
-  itemsImagesContainer: {},
-  titleContainer: {
-    flexDirection: 'row',
   },
   title: {
     fontFamily: fontFamily.goboldBold,
     fontSize: 12,
-    alignSelf: 'center',
   },
-  friesImage: {
-    height: 40,
-    width: 40,
+  drinkImage: {
+    resizeMode: 'contain',
+    height: 60,
+    width: 60,
   },
-  friesName: {},
+  typeName: {
+    fontFamily: fontFamily.fontanaLight,
+    fontSize: 10,
+    top: -5,
+    textAlign: 'center',
+  },
+  selectedType: {
+    backgroundColor: 'yellow',
+    borderBottomWidth: 2,
+    borderColor: colors.selected,
+    borderRadius: 10,
+    padding: 3,
+  },
   itemContainer: {
     paddingTop: 10,
     paddingLeft: 10,
-    alignItems: 'center',
   },
-
-  productImage: {},
 
   description: {
     fontFamily: fontFamily.goboldBold,
     fontSize: 10,
-    textAlign: 'center',
   },
-  selectedFries: {
-    width: 40,
-    backgroundColor: 'yellow',
-    borderWidth: 2,
+  selectedDrink: {
     borderColor: colors.selected,
+    borderWidth: 2,
   },
-  addon: {},
-  selected: {
-    backgroundColor: colors.selected,
-    height: 2,
-  },
-  selectedAddOnFries: {
-    width: 30,
-  },
-  price: {
-    color: '#5d1215',
-    fontSize: 12,
-    fontFamily: fontFamily.goboldBold,
-    textAlign: 'right',
+  selectedSize: {
+    borderColor: colors.selected,
+    borderTopWidth: 2,
+    width: 10,
   },
 })

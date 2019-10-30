@@ -37,9 +37,18 @@ export default () => {
   const onFriesSelect = useCallback(
     (friesItem, addonItem) => () => {
       if (addonItem) {
-        setSelectedFries({ ...selectedFries, addon: addonItem })
+        // tslint:disable-next-line: no-shadowed-variable
+        setSelectedFries(selectedFries => ({
+          ...selectedFries,
+          addon: addonItem,
+        }))
+      } else {
+        // tslint:disable-next-line: no-shadowed-variable
+        setSelectedFries(selectedFries => ({
+          ...selectedFries,
+          fries: friesItem,
+        }))
       }
-      setSelectedFries({ ...selectedFries, fries: friesItem })
     },
     [],
   )
@@ -47,12 +56,12 @@ export default () => {
     const result = descripcion.split(' ')
     return result.length === 2 ? result[1] : result[0]
   }, [])
-  const getNamePadding = useCallback(
-    index => ({
-      paddingLeft: index === 0 ? 20 : index * 25,
-    }),
-    [],
-  )
+  // const getNamePadding = useCallback(
+  //   index => ({
+  //     paddingLeft: index === 0 ? 20 : index * 25,
+  //   }),
+  //   [],
+  // )
   const getImagePadding = useCallback(
     index => ({
       paddingLeft: index === 0 ? 0 : index * 45,
@@ -96,16 +105,21 @@ export default () => {
                     uri: getImageUrl(item.id, item.descripcion, 'png'),
                   }}
                 />
-                <Text
-                  style={[
-                    getNamePadding(index),
-                    styles.friesName,
-                    selectedFries.fries.id === item.id
-                      ? styles.selectedFries
-                      : null,
-                  ]}>
-                  {getDescription(item.descripcion)}
-                </Text>
+                {/* <View style={getNamePadding(index)}> */}
+                <View>
+                  <Text
+                    style={[
+                      styles.friesName,
+                      selectedFries.fries.id === item.id
+                        ? {
+                            ...styles.selectedFries,
+                            width: item.descripcion.length * 3.7,
+                          }
+                        : null,
+                    ]}>
+                    {getDescription(item.descripcion)}
+                  </Text>
+                </View>
               </TouchableOpacity>
             ))
           ) : (
@@ -125,7 +139,10 @@ export default () => {
                   <View>
                     {selectedFries.addon.id === addonItem.id && (
                       <View
-                        style={[styles.selected, styles.selectedAddOnFries]}
+                        style={[
+                          styles.selected,
+                          { width: addonItem.descripcion.length * 6 },
+                        ]}
                       />
                     )}
                     <Text style={styles.price}>
@@ -166,12 +183,15 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   friesImage: {
-    height: 40,
-    width: 40,
+    resizeMode: 'contain',
+    height: 60,
+    width: 60,
   },
   friesName: {
     fontFamily: fontFamily.fontanaLight,
     fontSize: 10,
+    top: -5,
+    textAlign: 'center',
   },
   itemContainer: {
     paddingTop: 10,
@@ -185,18 +205,16 @@ const styles = StyleSheet.create({
     fontSize: 10,
   },
   selectedFries: {
-    width: 40,
     backgroundColor: 'yellow',
-    borderWidth: 2,
+    borderBottomWidth: 2,
     borderColor: colors.selected,
+    borderRadius: 10,
+    padding: 3,
   },
   addon: { fontFamily: fontFamily.goboldBold, fontSize: 12 },
   selected: {
     backgroundColor: colors.selected,
     height: 2,
-  },
-  selectedAddOnFries: {
-    width: 30,
   },
   price: {
     color: '#5d1215',

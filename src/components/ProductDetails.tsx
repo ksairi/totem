@@ -87,7 +87,12 @@ export default props => {
   const onItemSelectedCallback = useCallback(
     (productDetailId, description, price) => {
       setDetails(prevDetails => {
-        let detailsCopy = {}
+        let detailsCopy = {
+          cookedState: null,
+          bread: null,
+          addons: null,
+          seasonings: null,
+        }
         if (prevDetails) {
           detailsCopy = { ...prevDetails }
         }
