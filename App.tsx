@@ -25,14 +25,25 @@ const client = new ApolloClient({
       addCartItem: (
         _,
         {
-          productId,
+          productId = null,
           qty,
-          description,
+          description = null,
           price,
           cookedState = null,
+          breadId = null,
           bread = null,
+          seasoningIds = null,
           seasonings = null,
+          addonIds = null,
           addons = null,
+          friesId = null,
+          fries = null,
+          friesAddonId = null,
+          drinkId = null,
+          drinkSizeId = null,
+          drink = null,
+          dessertId = null,
+          dessert = null,
         },
         { cache },
       ) => {
@@ -44,10 +55,21 @@ const client = new ApolloClient({
               qty
               description
               cookedState
+              breadId
               bread
+              addonIds
               addons
               price
+              seasoningIds
               seasonings
+              friesAddonId
+              friesId
+              fries
+              drinkId
+              drinkSizeId
+              drink
+              dessertId
+              dessert
             }
           }
         `
@@ -72,10 +94,21 @@ const client = new ApolloClient({
             qty,
             description,
             cookedState,
+            breadId,
             bread,
+            addonIds,
             addons,
-            price,
+            seasoningIds,
             seasonings,
+            friesId,
+            fries,
+            friesAddonId,
+            drinkId,
+            drinkSizeId,
+            drink,
+            dessertId,
+            dessert,
+            price,
             __typename: 'CartItem',
           }
           // tslint:disable-next-line: no-shadowed-variable
@@ -94,10 +127,21 @@ const client = new ApolloClient({
           qty,
           description = null,
           cookedState = null,
-          bread = null,
-          addons = null,
           price = null,
+          breadId = null,
+          bread = null,
+          seasoningIds = null,
           seasonings = null,
+          addonIds = null,
+          addons = null,
+          friesId = null,
+          fries = null,
+          friesAddonId = null,
+          drinkId = null,
+          drinkSizeId = null,
+          drink = null,
+          dessertId = null,
+          dessert = null,
           __typename = null,
         },
         { cache },
@@ -108,12 +152,22 @@ const client = new ApolloClient({
               id
               qty
               description
-              price
               cookedState
+              breadId
               bread
+              addonIds
               addons
+              seasoningIds
               seasonings
-              __typename
+              friesId
+              fries
+              friesAddonId
+              drinkId
+              drinkSizeId
+              drink
+              dessertId
+              dessert
+              price
             }
           }
         `
@@ -127,9 +181,20 @@ const client = new ApolloClient({
             qty,
             description,
             cookedState,
+            breadId,
             bread,
+            addonIds,
             addons,
+            seasoningIds,
             seasonings,
+            friesId,
+            fries,
+            friesAddonId,
+            drinkId,
+            drinkSizeId,
+            drink,
+            dessertId,
+            dessert,
             price,
             __typename,
           }
@@ -151,10 +216,21 @@ const client = new ApolloClient({
               qty
               description
               cookedState
+              breadId
               bread
+              addonIds
               addons
-              price
+              seasoningIds
               seasonings
+              friesId
+              friesAddonId
+              fries
+              drinkId
+              drinkSizeId
+              drink
+              dessertId
+              dessert
+              price
             }
           }
         `

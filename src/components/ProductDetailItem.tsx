@@ -38,6 +38,8 @@ export default props => {
         props.onItemSelected(
           props.productDetailId,
           // tslint:disable-next-line: no-shadowed-variable
+          newSelected.map(item => item.id).join(','),
+          // tslint:disable-next-line: no-shadowed-variable
           newSelected.map(item => item.descripcion).toString(),
           newSelected.reduce(
             (acc, curr) => (isANumber(curr.precio) ? acc + curr.precio : 0),

@@ -1,22 +1,24 @@
 import { useQuery } from '@apollo/react-hooks'
 import { gql } from 'apollo-boost'
 import React from 'react'
-import { useCallback, useState } from 'react'
+import { useCallback } from 'react'
 import {
   ActivityIndicator,
+  FlatList,
   Image,
+  SafeAreaView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native'
 import Error from '../components/Error'
-import { colors, fontFamily } from '../utils/constants'
+import { colors, commonStyles, fontFamily } from '../utils/constants'
 import { getImageUrl } from '../utils/functions'
 
 const GET_DESSERTS = gql`
   {
-    desserts {
+    postres {
       id
       descripcion
       precio
@@ -24,35 +26,44 @@ const GET_DESSERTS = gql`
   }
 `
 
-export default () => {
+export default props => {
   const { loading, error, data } = useQuery(GET_DESSERTS)
-  const [selectedFries, setSelectedFries] = useState({
-    fries: { id: null },
-    addon: { id: null },
-  })
-  const onFriesSelect = useCallback(
-    (friesItem, addonItem) => () => {
-      if (addonItem) {
-        setSelectedFries({ ...selectedFries, addon: addonItem })
-      }
-      setSelectedFries({ ...selectedFries, fries: friesItem })
-    },
-    [],
-  )
-  const friesAddons =
-    data && data.bebidas
-      ? new Set<string>(
-          [].concat.apply(
-            [],
-            data.papasFritas.map(fries =>
-              fries.agregados.map(({ id, descripcion, precio }) =>
-                JSON.stringify({ id, descripcion, precio }),
-              ),
-            ),
-          ),
-        )
-      : new Set<string>()
 
+  const onSelect = useCallback(
+    item => {
+      props.setSelectedDessert(selectedDessert => {
+        return selectedDessert && selectedDessert.id === item.id
+          ? null
+          : { id: item.id, description: item.descripcion, price: item.precio }
+      })
+    },
+    [props.selectedDessert],
+  )
+  // tslint:disable-next-line: no-shadowed-variable
+  const Item = useCallback(
+    item => (
+      <TouchableOpacity onPress={() => onSelect(item)}>
+        <Image
+          style={styles.dessertImage}
+          source={{
+            uri: getImageUrl(item.id, item.descripcion, 'png'),
+          }}
+        />
+        <Text style={styles.price}>${item.precio}</Text>
+        {props.selectedDessert && props.selectedDessert.id === item.id && (
+          <View style={[styles.selected]} />
+        )}
+      </TouchableOpacity>
+    ),
+    [props.selectedDessert],
+  )
+
+  const renderItem = useCallback(
+    () => ({ item }) => (
+      <Item id={item.id} descripcion={item.descripcion} precio={item.precio} />
+    ),
+    [props.selectedDessert],
+  )
   if (loading) {
     return <ActivityIndicator />
   }
@@ -61,62 +72,16 @@ export default () => {
   }
   return (
     <View style={styles.container}>
-      <View style={styles.titleContainer}>
-        <Text style={styles.title}>QUERÉS SUMAR PAPAS A TU PEDIDO?</Text>
-      </View>
-      <View style={styles.itemsImagesContainer}>
-        {data && data.bebidas ? (
-          data.bebidas.map(item => (
-            <TouchableOpacity
-              key={item.id}
-              onPress={onFriesSelect(item, null)}
-              style={[styles.itemContainer]}>
-              <Image
-                style={styles.friesImage}
-                source={{
-                  uri: getImageUrl(item.id, item.descripcion, 'png'),
-                }}
-              />
-              <Text
-                style={[
-                  styles.friesName,
-                  selectedFries.fries.id === item.id
-                    ? styles.selectedFries
-                    : null,
-                ]}>
-                {item.descripcion}
-              </Text>
-            </TouchableOpacity>
-          ))
-        ) : (
-          <ActivityIndicator />
-        )}
-      </View>
-      <View style={styles.itemsImagesContainer}>
-        {friesAddons.size > 0 ? (
-          Array.from(friesAddons).map(str => {
-            const addonItem = JSON.parse(str)
-            return (
-              <TouchableOpacity
-                key={addonItem.id}
-                onPress={onFriesSelect(null, addonItem)}
-                style={[styles.itemContainer]}>
-                <Text style={styles.addon}>{addonItem.description}</Text>
-                <View>
-                  {selectedFries.addon.id === addonItem.id && (
-                    <View
-                      style={[styles.selected, styles.selectedAddOnFries]}
-                    />
-                  )}
-                  <Text style={styles.price}>+${addonItem.precio}</Text>
-                </View>
-              </TouchableOpacity>
-            )
-          })
-        ) : (
-          <ActivityIndicator />
-        )}
-      </View>
+      <Text style={styles.title}>TE GUSTARÍA SUMAR ALGUN POSTRE?</Text>
+      <SafeAreaView style={styles.container}>
+        <FlatList
+          horizontal={true}
+          data={data.postres}
+          renderItem={renderItem()}
+          extraData={props.selectedDessert}
+          keyExtractor={(item: any) => item.id}
+        />
+      </SafeAreaView>
     </View>
   )
 }
@@ -124,55 +89,30 @@ export default () => {
 const styles = StyleSheet.create({
   container: {
     justifyContent: 'flex-start',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    paddingLeft: 15,
-  },
-  itemsImagesContainer: {},
-  titleContainer: {
-    flexDirection: 'row',
+    padding: commonStyles.commonHPadding,
+    paddingTop: 5,
+    paddingBottom: 5,
   },
   title: {
     fontFamily: fontFamily.goboldBold,
-    fontSize: 12,
-    alignSelf: 'center',
+    fontSize: 10,
   },
-  friesImage: {
+  dessertImage: {
     height: 40,
     width: 40,
+    resizeMode: 'contain',
   },
-  friesName: {},
-  itemContainer: {
-    paddingTop: 10,
-    paddingLeft: 10,
-    alignItems: 'center',
-  },
-
-  productImage: {},
-
-  description: {
-    fontFamily: fontFamily.goboldBold,
-    fontSize: 10,
-    textAlign: 'center',
-  },
-  selectedFries: {
-    width: 40,
-    backgroundColor: 'yellow',
-    borderWidth: 2,
-    borderColor: colors.selected,
-  },
-  addon: {},
   selected: {
     backgroundColor: colors.selected,
     height: 2,
-  },
-  selectedAddOnFries: {
-    width: 30,
+    width: 25,
+    alignSelf: 'center',
   },
   price: {
     color: '#5d1215',
-    fontSize: 12,
+    fontSize: 9,
     fontFamily: fontFamily.goboldBold,
-    textAlign: 'right',
+    marginTop: 2,
+    textAlign: 'center',
   },
 })

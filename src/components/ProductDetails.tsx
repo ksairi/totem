@@ -1,5 +1,4 @@
 import { useMutation } from '@apollo/react-hooks'
-import gql from 'graphql-tag'
 import React, { useCallback, useState } from 'react'
 import {
   Modal,
@@ -12,37 +11,18 @@ import {
 import ProductDetailItem from '../components/ProductDetailItem'
 import { commonStyles, fontFamily } from '../utils/constants'
 import { isANumber } from '../utils/functions'
-
-const ADD_CART_ITEM = gql`
-  mutation AddCartItem(
-    $productId: Int!
-    $description: Int!
-    $qty: Int
-    $cookedState: string
-    $bread: string
-    $seasonings: string
-    $addons: string
-    $price: Float
-  ) {
-    addCartItem(
-      productId: $productId
-      description: $description
-      qty: $qty
-      bread: $bread
-      seasonings: $seasonings
-      addons: $addons
-      price: $price
-    ) @client
-  }
-`
+import { ADD_PRODUCT_TO_CART } from '../utils/gql'
 
 export default props => {
-  const [addCartItem] = useMutation(ADD_CART_ITEM)
+  const [addCartItem] = useMutation(ADD_PRODUCT_TO_CART)
 
   const [details, setDetails] = useState({
     cookedState: null,
+    breadId: null,
     bread: null,
+    addonIds: null,
     addons: null,
+    seasoningIds: null,
     seasonings: null,
   })
   const cancelCallback = useCallback(() => {
@@ -55,7 +35,9 @@ export default props => {
         productId: props.productId,
         description: props.productDescription,
         cookedState: details.cookedState && details.cookedState.description,
+        breadId: details.bread && details.bread.id,
         bread: details.bread && details.bread.description,
+        seasoningsId: details.seasonings && details.seasonings,
         seasonings: details.seasonings && details.seasonings.description,
         addons: details.addons && details.addons.description,
         qty: 1,
@@ -85,12 +67,15 @@ export default props => {
     return qtyProductDetails * 130
   }, [])
   const onItemSelectedCallback = useCallback(
-    (productDetailId, description, price) => {
+    (productDetailId, ids, description, price) => {
       setDetails(prevDetails => {
         let detailsCopy = {
           cookedState: null,
+          breadId: null,
           bread: null,
+          addonIds: null,
           addons: null,
+          seasoningIds: null,
           seasonings: null,
         }
         if (prevDetails) {
@@ -99,6 +84,7 @@ export default props => {
         const newDetails = {
           ...detailsCopy,
           [productDetailId]: {
+            id: ids,
             description,
             price,
             __typename: productDetailId,

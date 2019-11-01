@@ -1,7 +1,7 @@
 import { useQuery } from '@apollo/react-hooks'
 import { gql } from 'apollo-boost'
 import React from 'react'
-import { useCallback, useState } from 'react'
+import { useCallback } from 'react'
 import {
   ActivityIndicator,
   Image,
@@ -28,25 +28,39 @@ const GET_FRIES = gql`
     }
   }
 `
-export default () => {
+export default props => {
   const { loading, error, data } = useQuery(GET_FRIES)
-  const [selectedFries, setSelectedFries] = useState({
-    fries: { id: null },
-    addon: { id: null },
-  })
   const onFriesSelect = useCallback(
     (friesItem, addonItem) => () => {
       if (addonItem) {
         // tslint:disable-next-line: no-shadowed-variable
-        setSelectedFries(selectedFries => ({
+        props.setSelectedFries(selectedFries => ({
           ...selectedFries,
-          addon: addonItem,
+          addon:
+            addonItem.id === selectedFries.addon.id || !selectedFries.fries.id
+              ? { id: null }
+              : {
+                  id: addonItem.id,
+                  description: addonItem.descripcion,
+                  price: addonItem.precio,
+                },
         }))
       } else {
         // tslint:disable-next-line: no-shadowed-variable
-        setSelectedFries(selectedFries => ({
+        props.setSelectedFries(selectedFries => ({
           ...selectedFries,
-          fries: friesItem,
+          fries:
+            selectedFries.fries.id === friesItem.id
+              ? { id: null }
+              : {
+                  id: friesItem.id,
+                  description: friesItem.descripcion,
+                  price: friesItem.precio,
+                },
+          addon:
+            selectedFries.fries.id === friesItem.id
+              ? { id: null }
+              : selectedFries.addon,
         }))
       }
     },
@@ -110,7 +124,7 @@ export default () => {
                   <Text
                     style={[
                       styles.friesName,
-                      selectedFries.fries.id === item.id
+                      props.selectedFries.fries.id === item.id
                         ? {
                             ...styles.selectedFries,
                             width: item.descripcion.length * 3.7,
@@ -137,7 +151,7 @@ export default () => {
                   style={[styles.itemContainer]}>
                   <Text style={styles.addon}>{addonItem.descripcion}</Text>
                   <View>
-                    {selectedFries.addon.id === addonItem.id && (
+                    {props.selectedFries.addon.id === addonItem.id && (
                       <View
                         style={[
                           styles.selected,
@@ -165,6 +179,7 @@ const styles = StyleSheet.create({
   container: {
     justifyContent: 'flex-start',
     padding: commonStyles.commonHPadding,
+    paddingTop: 5,
   },
   friesSelection: {
     flexDirection: 'row',
@@ -180,12 +195,12 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fontFamily.goboldBold,
-    fontSize: 12,
+    fontSize: 10,
   },
   friesImage: {
     resizeMode: 'contain',
-    height: 60,
-    width: 60,
+    height: 30,
+    width: 30,
   },
   friesName: {
     fontFamily: fontFamily.fontanaLight,
@@ -194,7 +209,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   itemContainer: {
-    paddingTop: 10,
+    paddingTop: 5,
     paddingLeft: 10,
   },
 
@@ -205,7 +220,7 @@ const styles = StyleSheet.create({
     fontSize: 10,
   },
   selectedFries: {
-    backgroundColor: 'yellow',
+    backgroundColor: colors.backgroundSelected,
     borderBottomWidth: 2,
     borderColor: colors.selected,
     borderRadius: 10,

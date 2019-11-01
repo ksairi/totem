@@ -10,12 +10,42 @@ const UPDATE_CART_ITEM_QTY = gql`
     $id: Int!
     $qty: Int!
     $description: string
+    $cookedState: string
+    $price: string
+    $breadId: string
+    $bread: string
+    $seasoningIds: string
+    $addonIds: string
+    $addons: string
+    $friesId: string
+    $friesAddonId: string
+    $drinkId: string
+    $drinkSizeId: string
+    $drink: string
+    $dessertId: string
+    $dessert: string
     $__typename: string
   ) {
     updateCartItem(
       id: $id
       qty: $qty
       description: $description
+      cookedState: $cookedState
+      price: $price
+      breadId: $breadId
+      bread: $bread
+      seasoningIds: $seasoningIds
+      seasonings: $seasonings
+      addonIds: $addonIds
+      addons: $addons
+      friesId: $friesId
+      fries: $fries
+      friesAddonId: $friesAddonId
+      drinkId: $drinkId
+      drinkSizeId: $drinkSizeId
+      drink: $drink
+      dessertId: $dessertId
+      dessert: $dessert
       __typename: $__typename
     ) @client
   }
@@ -43,6 +73,22 @@ export default props => {
           id: cartItem.id,
           qty: cartItem.qty,
           description: cartItem.description,
+          cookedState: cartItem.cookedState,
+          price: cartItem.price,
+          breadId: cartItem.breadId,
+          bread: cartItem.bread,
+          seasoningIds: cartItem.seasoningIds,
+          seasonings: cartItem.seasonings,
+          addonIds: cartItem.addonIds,
+          addons: cartItem.addons,
+          friesId: cartItem.friesId,
+          fries: cartItem.fries,
+          friesAddonId: cartItem.friesAddonId,
+          drinkId: cartItem.drinkId,
+          drinkSizeId: cartItem.drinkSizeId,
+          drink: cartItem.drink,
+          dessertId: cartItem.dessertId,
+          dessert: cartItem.dessert,
           __typename: cartItem.__typename,
         },
       })
@@ -62,6 +108,7 @@ export default props => {
   const cancelCartCallback = useCallback(() => {
     cancelCart()
   }, [])
+  console.log(props.cartItems)
   return (
     <View style={[styles.container, props.style]}>
       <ScrollView style={{ flex: 3, marginRight: 5 }}>
@@ -107,7 +154,10 @@ export default props => {
                 </TouchableOpacity>
                 <View style={{ flexDirection: 'row' }}>
                   <Text style={[styles.cartItemDetails, styles.description]}>
-                    {cartItem.description}
+                    {cartItem.description ||
+                      cartItem.fries ||
+                      cartItem.drink ||
+                      cartItem.dessert}
                   </Text>
                   <Text> </Text>
                   <Text style={styles.cartItemDetails}>

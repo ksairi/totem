@@ -32,7 +32,11 @@ const GET_CART_ITEMS = gql`
       bread
       addons
       price
+      seasoningIds
       seasonings
+      fries
+      drink
+      dessert
     }
   }
 `
@@ -58,10 +62,15 @@ export default () => {
   const onCancelProductDetails = useCallback(() => {
     setSelectedProduct(null)
   }, [])
+
   const onContinueProductDetails = useCallback(() => {
     setSelectedProduct(null)
     setShowFDDscreen(true)
   }, [])
+  const onCancelFDD = useCallback(() => {
+    setShowFDDscreen(false)
+  }, [])
+
   return (
     <View
       style={[
@@ -178,8 +187,7 @@ export default () => {
       {showFDDscreen && (
         <FriesDrinksDesserts
           visible={!!showFDDscreen}
-          onCancelProductDetails={onCancelProductDetails}
-          onContinueProductDetails={onContinueProductDetails}
+          onCancelFDD={onCancelFDD}
         />
       )}
     </View>
