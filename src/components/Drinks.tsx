@@ -315,11 +315,10 @@ const styles = StyleSheet.create({
   selectedSize: {
     borderColor: colors.selected,
     borderTopWidth: 2,
-    width: 30,
-    textAlign: 'center',
+    width: 20,
+    alignSelf: 'center',
   },
   footerTitle: {
-    marginTop: 5,
     fontFamily: fontFamily.fontanaLight,
     fontSize: 9,
     textAlign: 'center',

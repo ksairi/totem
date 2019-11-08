@@ -78,7 +78,7 @@ export default props => {
   // )
   const getImagePadding = useCallback(
     index => ({
-      paddingLeft: index === 0 ? 0 : index * 45,
+      paddingLeft: index === 0 ? 0 : index * 20,
     }),
     [],
   )
@@ -112,9 +112,9 @@ export default props => {
               <TouchableOpacity
                 key={item.id}
                 onPress={onFriesSelect(item, null)}
-                style={[styles.itemContainer]}>
+                style={[styles.itemContainer, getImagePadding(index)]}>
                 <Image
-                  style={[getImagePadding(index), styles.friesImage]}
+                  style={[styles.friesImage]}
                   source={{
                     uri: getImageUrl(item.id, item.descripcion, 'png'),
                   }}
@@ -148,7 +148,7 @@ export default props => {
                 <TouchableOpacity
                   key={addonItem.id}
                   onPress={onFriesSelect(null, addonItem)}
-                  style={[styles.itemContainer]}>
+                  style={[styles.addOnContainer]}>
                   <Text style={styles.addon}>{addonItem.descripcion}</Text>
                   <View>
                     {props.selectedFries.addon.id === addonItem.id && (
@@ -180,11 +180,13 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     padding: commonStyles.commonHPadding,
     paddingTop: 5,
+    height: '37%',
   },
   friesSelection: {
     flexDirection: 'row',
   },
   friesContainer: {
+    paddingLeft: 5,
     justifyContent: 'flex-start',
     flex: 1,
   },
@@ -200,20 +202,19 @@ const styles = StyleSheet.create({
   friesImage: {
     resizeMode: 'contain',
     height: 30,
-    width: 30,
+    width: 50,
   },
   friesName: {
     fontFamily: fontFamily.fontanaLight,
     fontSize: 10,
-    top: -5,
     textAlign: 'center',
   },
   itemContainer: {
     paddingTop: 5,
-    paddingLeft: 10,
+    width: 90,
   },
 
-  productImage: {},
+  addOnContainer: { paddingTop: 5, paddingLeft: 10 },
 
   description: {
     fontFamily: fontFamily.goboldBold,
@@ -221,10 +222,10 @@ const styles = StyleSheet.create({
   },
   selectedFries: {
     backgroundColor: colors.backgroundSelected,
-    borderBottomWidth: 2,
+    borderBottomWidth: 1,
     borderColor: colors.selected,
     borderRadius: 10,
-    padding: 3,
+    padding: 1,
   },
   addon: { fontFamily: fontFamily.goboldBold, fontSize: 12 },
   selected: {

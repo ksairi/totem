@@ -73,7 +73,7 @@ export default props => {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>TE GUSTARÍA SUMAR ALGUN POSTRE?</Text>
-      <SafeAreaView style={styles.container}>
+      <SafeAreaView style={styles.listContainer}>
         <FlatList
           horizontal={true}
           data={data.postres}
@@ -88,8 +88,15 @@ export default props => {
 
 const styles = StyleSheet.create({
   container: {
+    height: '20%',
     justifyContent: 'flex-start',
     padding: commonStyles.commonHPadding,
+    paddingTop: 5,
+    paddingBottom: 5,
+  },
+  listContainer: {
+    padding: commonStyles.commonHPadding,
+    justifyContent: 'flex-start',
     paddingTop: 5,
     paddingBottom: 5,
   },

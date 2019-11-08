@@ -108,7 +108,7 @@ export default props => {
   const cancelCartCallback = useCallback(() => {
     cancelCart()
   }, [])
-  console.log(props.cartItems)
+  // console.log(props.cartItems)
   return (
     <View style={[styles.container, props.style]}>
       <ScrollView style={{ flex: 3, marginRight: 5 }}>
@@ -152,7 +152,7 @@ export default props => {
                     source={require('../../assets/imgs/buttonPlus.png')}
                   />
                 </TouchableOpacity>
-                <View style={{ flexDirection: 'row' }}>
+                <View style={{ flexDirection: 'row', width: 130 }}>
                   <Text style={[styles.cartItemDetails, styles.description]}>
                     {cartItem.description ||
                       cartItem.fries ||

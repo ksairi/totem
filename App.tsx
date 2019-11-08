@@ -74,9 +74,9 @@ const client = new ApolloClient({
           }
         `
         const { cartItems } = cache.readQuery({ query })
-        const index = cartItems.findIndex(
-          cartItem => cartItem.productId === productId,
-        )
+        const index = productId
+          ? cartItems.findIndex(cartItem => cartItem.productId === productId)
+          : -1
         if (index >= 0) {
           const updadatedCartItems = Object.assign([...cartItems], {
             [index]: { ...cartItems[index], qty: cartItems[index].qty + 1 },

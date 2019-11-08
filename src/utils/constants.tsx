@@ -23,6 +23,6 @@ export const commonStyles = {
     marginHorizontal: 30,
     borderColor: colors.selected,
     borderWidth: 10,
-    height: Dimensions.get('window').height * 0.74,
+    height: Dimensions.get('window').height * 0.75,
   },
 }

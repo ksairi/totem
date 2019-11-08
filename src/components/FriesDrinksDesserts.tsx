@@ -20,13 +20,15 @@ export default props => {
     size: { id: null, description: null, price: null },
   })
   const [selectedDessert, setSelectedDessert] = useState(null)
+  const [loading, setLoading] = useState(false)
 
   const hideModal = useCallback(() => {
     props.onCancelFDD()
   }, [])
-  const takeToCart = useCallback(() => {
+  const takeToCart = useCallback(async () => {
+    setLoading(true)
     if (selectedFries.fries.id) {
-      addCartItem({
+      await addCartItem({
         variables: {
           friesId: selectedFries.fries.id,
           friesAddonId: selectedFries.addon.id,
@@ -45,7 +47,7 @@ export default props => {
     }
 
     if (selectedDrink.drink.id) {
-      addCartItem({
+      await addCartItem({
         variables: {
           drinkId: selectedDrink.drink.id,
           drinkSizeId: selectedDrink.size.id,
@@ -61,7 +63,7 @@ export default props => {
     }
 
     if (selectedDessert) {
-      addCartItem({
+      await addCartItem({
         variables: {
           dessertId: selectedDessert.id,
           dessert: selectedDessert.description,
@@ -70,6 +72,7 @@ export default props => {
         },
       })
     }
+    setLoading(false)
     props.onCancelFDD()
   }, [selectedFries, selectedDrink, selectedDessert])
   return (
@@ -92,7 +95,9 @@ export default props => {
             <Text style={styles.addMore}>Agregar algo mas</Text>
           </TouchableOpacity>
           <TouchableOpacity style={{ flex: 1 }} onPress={takeToCart}>
-            <Text style={styles.finish}>Finalizar pedido >>></Text>
+            <Text style={styles.finish}>
+              {loading ? 'Finalizando Pedido' : 'Finalizar pedido'} >>>
+            </Text>
           </TouchableOpacity>
         </View>
       </View>
