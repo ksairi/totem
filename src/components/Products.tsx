@@ -29,8 +29,8 @@ export default props => {
             key={product.id}
             onPress={showProducDetails(props.onProductSelected, product)}
             style={[styles.productContainer]}>
-            <View style={{ flexDirection: 'row', flex: 1, paddingBottom: 25 }}>
-              <View style={{ flex: 1.4, bottom: -40 }}>
+            <View style={{ flexDirection: 'row', flex: 1, paddingBottom: 10 }}>
+              <View style={{ flex: 1.4, bottom: -25 }}>
                 {product.esNuevo && (
                   <Image
                     style={{ height: 45, width: 45 }}
@@ -73,7 +73,8 @@ const styles = StyleSheet.create({
 
   priceText: {
     fontFamily: fontFamily.goboldBold,
-    fontSize: 11,
+    fontSize: 9.5,
+    marginLeft: -4,
   },
   productImage: {
     height: 75,
@@ -88,10 +89,10 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   priceBackground: {
-    height: 32,
-    width: 47,
+    height: 22,
+    width: 33,
+    resizeMode: 'contain',
     justifyContent: 'center',
     alignItems: 'center',
-    flex: 1,
   },
 })

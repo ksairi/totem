@@ -2,7 +2,6 @@
   "prettier.jsxBracketSameLine": true,
   "prettier.jsxSingleQuote": true,
   "prettier.semi": false,
-  "prettier.tslintIntegration": true,
   "prettier.trailingComma": "all",
   "prettier.singleQuote": true,
   "[typescriptreact]": {

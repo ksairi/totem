@@ -211,7 +211,7 @@ export default props => {
             fontFamily: fontFamily.goboldBold,
             fontSize: 20,
           }}>
-          = {totalCart}
+          = ${totalCart}
         </Text>
         <View style={{ flexDirection: 'row', left: -30, marginTop: 10 }}>
           <TouchableOpacity onPress={cancelCartCallback}>

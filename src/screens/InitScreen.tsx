@@ -5,7 +5,6 @@ import {
   ActivityIndicator,
   Dimensions,
   Image,
-  ImageBackground,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -39,6 +38,16 @@ const onPressScreen = navigation => () => {
 
 const getWelcomeComponent = () => (
   <View style={styles.welcomeContainer}>
+    <Image
+      style={{
+        width: 75,
+        height: 75,
+        bottom: 35,
+        right: -10,
+        position: 'absolute',
+      }}
+      source={require('../../assets/imgs/logo.png')}
+    />
     <Text
       style={{
         fontFamily: fontFamily.goboldBold,
@@ -47,7 +56,13 @@ const getWelcomeComponent = () => (
       }}>
       BIENVENIDO
     </Text>
-    <Text style={{ fontFamily: fontFamily.goboldBold, fontSize: 14 }}>
+    <Text
+      style={{
+        fontFamily: fontFamily.goboldBold,
+        fontSize: 18,
+        marginLeft: 20,
+        marginTop: 10,
+      }}>
       TOCA LA PANTALLA PARA HACER TU PEDIDO
     </Text>
   </View>
@@ -60,28 +75,29 @@ const showDestacados = (destacados, navigation) => {
       <TouchableOpacity
         style={styles.container}
         onPress={onPressScreen(navigation)}>
-        <Header style={{ flex: 0.5 }} />
+        <Header style={{ flex: 0.7 }} imageStyle={{ height: 80 }} />
         <TouchableOpacity
           key={destacado.id}
           onPress={onPressImg(navigation, destacado.grupoProducto.descripcion)}
           style={styles.imgContainer}>
-          <ImageBackground
-            style={styles.img}
-            source={{
-              uri: getImageUrl(destacado.id, destacado.descripcion, 'png'),
+          <View
+            style={{
+              borderBottomLeftRadius: 25,
+              borderBottomRightRadius: 25,
+              borderTopRightRadius: 20,
+              borderTopLeftRadius: 20,
+              overflow: 'hidden',
             }}>
             <Image
-              style={{
-                width: 75,
-                height: 75,
-                alignSelf: 'flex-end',
+              style={styles.img}
+              source={{
+                uri: getImageUrl(destacado.id, destacado.descripcion, 'png'),
               }}
-              source={require('../../assets/imgs/logo.png')}
             />
-          </ImageBackground>
+          </View>
         </TouchableOpacity>
         {getWelcomeComponent()}
-        <Footer style={{ flex: 0.3 }} />
+        <Footer style={{ flex: 0.1 }} />
       </TouchableOpacity>
     )
   }
@@ -106,23 +122,20 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'white',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     justifyContent: 'center',
   },
   welcomeContainer: {
     flex: 0.5,
+    paddingLeft: 30,
   },
   img: {
     width: Dimensions.get('window').width - 20,
-    height: Dimensions.get('window').height - 150,
-    justifyContent: 'flex-end',
-    paddingRight: 30,
+    height: Dimensions.get('window').height - 230,
+    alignSelf: 'center',
   },
   imgContainer: {
-    borderBottomLeftRadius: 20,
-    borderBottomRightRadius: 20,
-    borderTopRightRadius: 20,
-    borderTopLeftRadius: 20,
-    overflow: 'hidden',
+    flex: 3.5,
+    alignSelf: 'center',
   },
 })
