@@ -71,6 +71,11 @@ export default () => {
     setShowFDDscreen(false)
   }, [])
 
+  const dimOpacity = useCallback(() => selectedProduct || showFDDscreen, [
+    selectedProduct,
+    showFDDscreen,
+  ])
+
   return (
     <View
       style={[
@@ -82,6 +87,7 @@ export default () => {
         imageStyle={{ height: 80 }}
         logoStyle={{ top: -50 }}
         showLogo
+        dimOpacity={dimOpacity()}
       />
       <View
         style={[
@@ -89,9 +95,18 @@ export default () => {
           styles.container,
         ]}>
         <View style={{ paddingRight: 10, flex: 0.3 }}>
-          <Categories style={{}} onCategorySelected={categoryOnPress} />
+          <Categories
+            style={{}}
+            onCategorySelected={categoryOnPress}
+            dimOpacity={dimOpacity()}
+          />
         </View>
-        <Divider style={{ flex: 0.02, height: 250 }} />
+        <Divider
+          style={[
+            { flex: 0.02, height: 250 },
+            dimOpacity() ? commonStyles.dimpOpacity : null,
+          ]}
+        />
         {categorySelected ? (
           <Products
             style={{
@@ -101,6 +116,7 @@ export default () => {
             }}
             products={categorySelected.productos}
             onProductSelected={onProductSelected}
+            dimOpacity={dimOpacity()}
           />
         ) : (
           <View style={{ flex: 1, top: -70 }}>
@@ -131,15 +147,22 @@ export default () => {
       ) : (
         <>
           <Text
-            style={{
-              fontFamily: fontFamily.goboldBold,
-              fontSize: 19,
-              paddingHorizontal: commonStyles.commonHPadding,
-            }}>
+            style={[
+              {
+                fontFamily: fontFamily.goboldBold,
+                fontSize: 19,
+                paddingHorizontal: commonStyles.commonHPadding,
+              },
+
+              dimOpacity() ? commonStyles.dimpOpacity : null,
+            ]}>
             TU PEDIDO
           </Text>
           <Image
-            style={{ width: Dimensions.get('window').width, height: 25 }}
+            style={[
+              { width: Dimensions.get('window').width, height: 25 },
+              dimOpacity() ? commonStyles.dimpOpacity : null,
+            ]}
             source={require('../../assets/imgs/footer.png')}
           />
         </>
@@ -154,6 +177,7 @@ export default () => {
               marginTop: 10,
             }}
             cartItems={cartItemsData.cartItems}
+            dimOpacity={dimOpacity()}
           />
           <Image
             style={{ width: Dimensions.get('window').width, height: 5 }}
@@ -163,11 +187,14 @@ export default () => {
       ) : (
         categorySelected && (
           <Text
-            style={{
-              fontFamily: fontFamily.fontanaSemibold,
-              alignSelf: 'center',
-              padding: 20,
-            }}>
+            style={[
+              {
+                fontFamily: fontFamily.fontanaSemibold,
+                alignSelf: 'center',
+                padding: 20,
+              },
+              dimOpacity ? commonStyles.dimpOpacity : null,
+            ]}>
             Pedido Vacío
           </Text>
         )

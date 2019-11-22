@@ -19,10 +19,13 @@ export const commonStyles = {
     borderTopLeftRadius: 20,
     backgroundColor: 'white',
     width: Dimensions.get('window').width * 0.85,
-    marginTop: 30,
+    marginTop: 10,
     marginHorizontal: 30,
     borderColor: colors.selected,
     borderWidth: 10,
     height: Dimensions.get('window').height * 0.75,
+  },
+  dimpOpacity: {
+    opacity: 0.3,
   },
 }

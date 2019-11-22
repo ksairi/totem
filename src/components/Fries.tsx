@@ -222,9 +222,9 @@ const styles = StyleSheet.create({
   },
   selectedFries: {
     backgroundColor: colors.backgroundSelected,
-    borderBottomWidth: 1,
+    borderBottomWidth: 2,
     borderColor: colors.selected,
-    borderRadius: 10,
+    borderRadius: 3,
     padding: 1,
   },
   addon: { fontFamily: fontFamily.goboldBold, fontSize: 12 },

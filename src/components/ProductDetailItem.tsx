@@ -51,6 +51,10 @@ export default props => {
     },
     [selected],
   )
+  const isSelected = useCallback(
+    item => selected.find(selectedItem => selectedItem.id === item.id),
+    [selected],
+  )
   return (
     <View style={[styles.container]}>
       <View style={styles.titleContainer}>
@@ -65,19 +69,28 @@ export default props => {
               onPress={addProductDetailCallback(item)}
               style={[styles.itemContainer]}>
               <View>
-                <Text style={[styles.description]}>{item.descripcion}</Text>
-                {selected.find(selectedItem => selectedItem.id === item.id) && (
+                <Text
+                  style={[
+                    styles.description,
+                    isSelected(item) ? styles.selected : null,
+                  ]}>
+                  {item.descripcion}
+                </Text>
+                {isSelected(item) && (
                   <View
                     style={{
                       backgroundColor: '#5d1215',
                       height: 2,
-                      width: item.descripcion.length * 4,
+                      width: item.descripcion.length * 3,
                       alignSelf: 'center',
+                      marginBottom: 2,
                     }}
                   />
                 )}
                 {item.precio && (
-                  <Text style={styles.price}>+${item.precio}</Text>
+                  <Text style={[styles.price, props.priceStyle]}>
+                    +${item.precio}
+                  </Text>
                 )}
               </View>
             </TouchableOpacity>
@@ -140,16 +153,21 @@ const styles = StyleSheet.create({
     width: 100,
     flexWrap: 'wrap',
   },
-  selected: {},
+  selected: {
+    color: 'black',
+  },
   description: {
     fontFamily: fontFamily.goboldBold,
     fontSize: 10,
     textAlign: 'center',
+    color: '#414445',
   },
   price: {
     color: '#5d1215',
-    fontSize: 12,
+    fontSize: 10,
     fontFamily: fontFamily.goboldBold,
     textAlign: 'right',
+    marginTop: -3,
+    marginLeft: 5,
   },
 })

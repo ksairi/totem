@@ -4,7 +4,7 @@ import React, { useCallback, useState } from 'react'
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import Error from '../components/Error'
-import { colors, fontFamily } from '../utils/constants'
+import { colors, commonStyles, fontFamily } from '../utils/constants'
 
 const GET_CATEGORIES = gql`
   {
@@ -58,7 +58,12 @@ export default props => {
   return loading ? (
     <ActivityIndicator size='large' color='#0000ff' />
   ) : (
-    <View style={[styles.container, props.style]}>
+    <View
+      style={[
+        styles.container,
+        props.style,
+        props.dimOpacity ? commonStyles.dimpOpacity : null,
+      ]}>
       {data.gruposProductos.map(grupoProducto => (
         <TouchableOpacity
           key={grupoProducto.id}

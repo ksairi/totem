@@ -270,7 +270,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.backgroundSelected,
     borderBottomWidth: 2,
     borderColor: colors.selected,
-    borderRadius: 10,
+    borderRadius: 3,
     padding: 3,
   },
   drinkTypeItemContainer: {

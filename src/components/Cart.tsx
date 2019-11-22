@@ -3,7 +3,7 @@ import { gql } from 'apollo-boost'
 import React, { useCallback } from 'react'
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
-import { fontFamily } from '../utils/constants'
+import { commonStyles, fontFamily } from '../utils/constants'
 
 const UPDATE_CART_ITEM_QTY = gql`
   mutation UpdateCartItem(
@@ -110,7 +110,12 @@ export default props => {
   }, [])
   // console.log(props.cartItems)
   return (
-    <View style={[styles.container, props.style]}>
+    <View
+      style={[
+        styles.container,
+        props.style,
+        props.dimOpacity ? commonStyles.dimpOpacity : null,
+      ]}>
       <ScrollView style={{ flex: 3, marginRight: 5 }}>
         {props.cartItems &&
           props.cartItems.map(cartItem => (
@@ -252,12 +257,12 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   leftRounded: {
-    borderBottomLeftRadius: 10,
-    borderTopLeftRadius: 10,
+    borderBottomLeftRadius: 5,
+    borderTopLeftRadius: 5,
   },
   rightRounded: {
-    borderBottomRightRadius: 10,
-    borderTopRightRadius: 10,
+    borderBottomRightRadius: 5,
+    borderTopRightRadius: 5,
   },
   productDetails: {},
 })

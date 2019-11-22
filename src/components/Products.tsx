@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
-import { fontFamily } from '../utils/constants'
+import { commonStyles, fontFamily } from '../utils/constants'
 import { getImageUrl } from '../utils/functions'
 
 export default props => {
@@ -22,7 +22,8 @@ export default props => {
     [],
   )
   return (
-    <ScrollView style={[props.style]}>
+    <ScrollView
+      style={[props.style, props.dimOpacity ? commonStyles.dimpOpacity : null]}>
       <View style={[styles.container]}>
         {props.products.map(product => (
           <TouchableOpacity
@@ -30,16 +31,19 @@ export default props => {
             onPress={showProducDetails(props.onProductSelected, product)}
             style={[styles.productContainer]}>
             <View style={{ flexDirection: 'row', flex: 1, paddingBottom: 10 }}>
-              <View style={{ flex: 1.4, bottom: -25 }}>
+              <View style={{ height: 45, width: 45 }}>
                 {product.esNuevo && (
                   <Image
-                    style={{ height: 45, width: 45 }}
+                    style={{ height: 45, width: 45, bottom: -25 }}
                     source={require('../../assets/imgs/newProduct.png')}
                   />
                 )}
               </View>
               <ImageBackground
-                style={styles.priceBackground}
+                style={[
+                  styles.priceBackground,
+                  { bottom: -35, marginLeft: 10 },
+                ]}
                 source={require('../../assets/imgs/priceBg.png')}>
                 <Text style={styles.priceText}> ${product.precio}</Text>
               </ImageBackground>
@@ -66,7 +70,6 @@ const styles = StyleSheet.create({
   },
 
   productContainer: {
-    paddingVertical: 20,
     alignItems: 'center',
     paddingLeft: 10,
   },

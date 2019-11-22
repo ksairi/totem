@@ -10,7 +10,12 @@ import {
 import { commonStyles } from '../utils/constants'
 
 export default props => (
-  <View style={[styles.container, props.style]}>
+  <View
+    style={[
+      styles.container,
+      props.style,
+      props.dimOpacity ? commonStyles.dimpOpacity : null,
+    ]}>
     <ImageBackground
       source={require('../../assets/imgs/header.jpg')}
       style={[

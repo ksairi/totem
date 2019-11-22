@@ -161,7 +161,7 @@ export default props => {
                 multiselect
                 key='addons'
                 productDetailId='addons'
-                priceStyle={{}}
+                priceStyle={{ fontSize: 8 }}
                 itemsStyle={{}}
                 items={agregados}
                 title='Querés sumar algún agregado?'
