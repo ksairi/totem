@@ -41,7 +41,7 @@ const GET_CART_ITEMS = gql`
   }
 `
 
-export default () => {
+export default ({ navigation }) => {
   const { loading: loadingPromotions, data: promotionsData } = useQuery(
     GET_PROMOTIONS,
   )
@@ -75,6 +75,13 @@ export default () => {
     selectedProduct,
     showFDDscreen,
   ])
+  const goToCheckout = () => {
+    clearCategorySelected()
+    navigation.navigate('CheckoutScreen')
+  }
+  const clearCategorySelected = () => {
+    setCategorySelected(null)
+  }
 
   return (
     <View
@@ -99,6 +106,7 @@ export default () => {
             style={{}}
             onCategorySelected={categoryOnPress}
             dimOpacity={dimOpacity()}
+            categorySelected={categorySelected}
           />
         </View>
         <Divider
@@ -178,6 +186,9 @@ export default () => {
             }}
             cartItems={cartItemsData.cartItems}
             dimOpacity={dimOpacity()}
+            goToCheckout={goToCheckout}
+            showCheckoutButtons
+            clearCategorySelected={clearCategorySelected}
           />
           <Image
             style={{ width: Dimensions.get('window').width, height: 5 }}

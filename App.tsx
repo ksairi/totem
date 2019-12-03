@@ -246,7 +246,7 @@ const client = new ApolloClient({
         cache.writeData({ data })
         return null
       },
-      cancelCart: (_, __, { cache }) => {
+      resetCart: (_, __, { cache }) => {
         // tslint:disable-next-line: no-shadowed-variable
         const data = {
           cartItems: [],

@@ -18,11 +18,6 @@
     "tslintIntegration": true
   },
   "lint-staged": {
-    "src/**/*.{ts,tsx}": [
-      "node_modules/tslint/bin/tslint --project tsconfig.json -c tslint.commit.json --fix",
-      "node_modules/prettier/bin-prettier.js --write",
-      "git add"
-    ],
     "*.{ts,tsx}": [
       "node_modules/tslint/bin/tslint --project tsconfig.json -c tslint.commit.json --fix",
       "node_modules/prettier/bin-prettier.js --write",

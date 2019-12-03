@@ -1,6 +1,6 @@
 import { useQuery } from '@apollo/react-hooks'
 import { gql } from 'apollo-boost'
-import React, { useCallback, useState } from 'react'
+import React, { useCallback } from 'react'
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import Error from '../components/Error'
@@ -43,12 +43,10 @@ const GET_CATEGORIES = gql`
 
 export default props => {
   const { loading, error, data } = useQuery(GET_CATEGORIES)
-  const [categorySelected, setCategorySelected] = useState(null)
 
   const categoryOnPress = useCallback(
     grupoProducto => () => {
       props.onCategorySelected(grupoProducto)
-      setCategorySelected(grupoProducto)
     },
     [],
   )
@@ -70,16 +68,17 @@ export default props => {
           onPress={categoryOnPress(grupoProducto)}
           style={[styles.categoryContainer]}>
           <Text style={[styles.categoryText]}>{grupoProducto.descripcion}</Text>
-          {categorySelected && categorySelected.id === grupoProducto.id && (
-            <View
-              style={{
-                backgroundColor: colors.selected,
-                height: 2,
-                width: 60,
-                alignSelf: 'center',
-              }}
-            />
-          )}
+          {props.categorySelected &&
+            props.categorySelected.id === grupoProducto.id && (
+              <View
+                style={{
+                  backgroundColor: colors.selected,
+                  height: 2,
+                  width: 60,
+                  alignSelf: 'center',
+                }}
+              />
+            )}
         </TouchableOpacity>
       ))}
     </View>

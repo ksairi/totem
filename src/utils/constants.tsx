@@ -29,3 +29,14 @@ export const commonStyles = {
     opacity: 0.3,
   },
 }
+
+export const mercadoPagoQRUrl =
+  'https://www.mercadopago.com/instore/merchant/qr/4679842/660968b247304764a4137d3c3e219dc2b1b742cc67074580a09e6f9d6d4463d6.png'
+
+export const mercadoPagoData = {
+  userId: 5407293,
+  externalId: 'CAJA0001',
+  accessToken:
+    'APP_USR-8733710145046206-121015-cf80df0d98842c1de6b5f39705c9d0e9-498975690',
+  notificationServerUrl: '',
+}

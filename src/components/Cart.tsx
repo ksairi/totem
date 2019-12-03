@@ -56,16 +56,16 @@ const REMOVE_CART_ITEM = gql`
   }
 `
 
-const CANCEL_CART = gql`
-  mutation CancelCart {
-    cancelCart @client
+const RESET_CART = gql`
+  mutation ResetCart {
+    resetCart @client
   }
 `
 
 export default props => {
   const [updateCartItem] = useMutation(UPDATE_CART_ITEM_QTY)
   const [removeCartItem] = useMutation(REMOVE_CART_ITEM)
-  const [cancelCart] = useMutation(CANCEL_CART)
+  const [resetCart] = useMutation(RESET_CART)
   const updateCartItemCallback = useCallback(
     cartItem => () => {
       updateCartItem({
@@ -105,10 +105,11 @@ export default props => {
     (acc, curr) => acc + curr.price * curr.qty,
     0,
   )
-  const cancelCartCallback = useCallback(() => {
-    cancelCart()
+  const resetCartCallback = useCallback(() => {
+    resetCart()
+    props.clearCategorySelected()
   }, [])
-  // console.log(props.cartItems)
+
   return (
     <View
       style={[
@@ -120,7 +121,12 @@ export default props => {
         {props.cartItems &&
           props.cartItems.map(cartItem => (
             <View key={cartItem.id}>
-              <View key={cartItem.id} style={[styles.cartItemContainer]}>
+              <View
+                key={cartItem.id}
+                style={[
+                  styles.cartItemContainer,
+                  props.showDelButton ? { paddingBottom: 5 } : null,
+                ]}>
                 {cartItem.qty && (
                   <TouchableOpacity
                     onPress={updateCartItemCallback({
@@ -170,16 +176,34 @@ export default props => {
                   </Text>
                 </View>
                 <TouchableOpacity onPress={removeCartIemCallback(cartItem.id)}>
-                  <Text
-                    style={[
-                      {
-                        marginLeft: 20,
-                        color: 'red',
-                      },
-                      styles.cartItemDetails,
-                    ]}>
-                    X
-                  </Text>
+                  {props.showDelButton ? (
+                    <Text
+                      style={[
+                        {
+                          marginLeft: 20,
+                          color: 'white',
+                          backgroundColor: 'red',
+                          padding: 5,
+                          textAlign: 'center',
+                          borderRadius: 5,
+                          fontFamily: fontFamily.goboldBold,
+                          fontSize: 8,
+                        },
+                      ]}>
+                      ELIMINAR
+                    </Text>
+                  ) : (
+                    <Text
+                      style={[
+                        {
+                          marginLeft: 20,
+                          color: 'red',
+                        },
+                        styles.cartItemDetails,
+                      ]}>
+                      X
+                    </Text>
+                  )}
                 </TouchableOpacity>
               </View>
               <View style={styles.productDetails}>
@@ -218,20 +242,22 @@ export default props => {
           }}>
           = ${totalCart}
         </Text>
-        <View style={{ flexDirection: 'row', left: -30, marginTop: 10 }}>
-          <TouchableOpacity onPress={cancelCartCallback}>
-            <Image
-              style={[{ width: 50, height: 30 }, styles.leftRounded]}
-              source={require('../../assets/imgs/cancelCart.png')}
-            />
-          </TouchableOpacity>
-          <TouchableOpacity>
-            <Image
-              style={[{ width: 70, height: 30 }, styles.rightRounded]}
-              source={require('../../assets/imgs/payCart.png')}
-            />
-          </TouchableOpacity>
-        </View>
+        {props.showCheckoutButtons && (
+          <View style={{ flexDirection: 'row', left: -30, marginTop: 10 }}>
+            <TouchableOpacity onPress={resetCartCallback}>
+              <Image
+                style={[{ width: 50, height: 30 }, styles.leftRounded]}
+                source={require('../../assets/imgs/cancelCart.png')}
+              />
+            </TouchableOpacity>
+            <TouchableOpacity onPress={props.goToCheckout}>
+              <Image
+                style={[{ width: 70, height: 30 }, styles.rightRounded]}
+                source={require('../../assets/imgs/payCart.png')}
+              />
+            </TouchableOpacity>
+          </View>
+        )}
       </View>
     </View>
   )
