@@ -3,9 +3,16 @@ import { Dimensions, Image, StyleSheet, View } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import { getImageUrl } from '../utils/functions'
 
-export default props => {
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+  },
+  promotionContainer: { marginRight: 5 },
+})
+
+export default (props) => {
   const imgStyle = useCallback(
-    imagesQty => ({
+    (imagesQty) => ({
       width: Dimensions.get('window').width / imagesQty,
       height: 100,
     }),
@@ -13,7 +20,7 @@ export default props => {
   )
   return (
     <View style={[styles.container, props.style]}>
-      {props.data.map(promocion => (
+      {props.data.map((promocion) => (
         <TouchableOpacity
           key={promocion.id}
           style={[styles.promotionContainer]}>
@@ -28,10 +35,3 @@ export default props => {
     </View>
   )
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-  },
-  promotionContainer: { marginRight: 5 },
-})

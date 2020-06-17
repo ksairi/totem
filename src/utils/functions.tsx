@@ -1,19 +1,13 @@
-import { Platform } from 'react-native'
+/* eslint-disable camelcase */
+
 import { mercadoPagoData } from '../utils/constants'
 export const getMainServerUrl = () =>
-  __DEV__
-    ? `http://${isDebuggingEnabled ? 'localhost' : getLocalHost()}:4000`
-    : 'http://production.com:4000'
+  __DEV__ ? `http://localhost:4000` : 'http://production.com:4000'
 
 export const getImageServerUrl = () =>
   __DEV__
-    ? `http://${getLocalHost()}:4001/imgs/`
+    ? `http://localhost:4001/imgs/`
     : 'http://production.imageserver.com:4001'
-
-const getLocalHost = () =>
-  Platform.OS === 'android' ? '10.0.2.2' : 'localhost'
-
-export const isDebuggingEnabled = typeof atob !== 'undefined'
 
 export const getImageUrl = (id: number, name: string, ext: string) =>
   getImageServerUrl()
@@ -24,7 +18,7 @@ export const getImageUrl = (id: number, name: string, ext: string) =>
 
 export const isANumber = (num: string) => !isNaN(parseInt(num, 10))
 
-export const createMercadoPagoQROrder = async cartItems => {
+export const createMercadoPagoQROrder = async (cartItems) => {
   const items = cartItems.map(
     ({ id, description, qty, price, fries, drink, dessert }) => ({
       id,

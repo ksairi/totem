@@ -10,8 +10,16 @@ import Header from '../components/Header'
 import ProductDetails from '../components/ProductDetails'
 import Products from '../components/Products'
 import Promotions from '../components/Promotions'
-import Specials from '../components/Specials'
+import Specials from 'components/Specials'
 import { colors, commonStyles, fontFamily } from '../utils/constants'
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    flex: 2,
+    width: Dimensions.get('window').width,
+  },
+})
 
 const GET_PROMOTIONS = gql`
   {
@@ -52,10 +60,10 @@ export default ({ navigation }) => {
   const [selectedProduct, setSelectedProduct] = useState(null)
   const [showFDDscreen, setShowFDDscreen] = useState(false)
 
-  const categoryOnPress = useCallback(grupoProducto => {
+  const categoryOnPress = useCallback((grupoProducto) => {
     setCategorySelected(grupoProducto)
   }, [])
-  const onProductSelected = useCallback(product => {
+  const onProductSelected = useCallback((product) => {
     setSelectedProduct(product)
   }, [])
 
@@ -75,12 +83,13 @@ export default ({ navigation }) => {
     selectedProduct,
     showFDDscreen,
   ])
+
+  const clearCategorySelected = () => {
+    setCategorySelected(null)
+  }
   const goToCheckout = () => {
     clearCategorySelected()
     navigation.navigate('CheckoutScreen')
-  }
-  const clearCategorySelected = () => {
-    setCategorySelected(null)
   }
 
   return (
@@ -231,11 +240,3 @@ export default ({ navigation }) => {
     </View>
   )
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    flex: 2,
-    width: Dimensions.get('window').width,
-  },
-})

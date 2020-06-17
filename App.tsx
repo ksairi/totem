@@ -75,7 +75,7 @@ const client = new ApolloClient({
         `
         const { cartItems } = cache.readQuery({ query })
         const index = productId
-          ? cartItems.findIndex(cartItem => cartItem.productId === productId)
+          ? cartItems.findIndex((cartItem) => cartItem.productId === productId)
           : -1
         if (index >= 0) {
           const updadatedCartItems = Object.assign([...cartItems], {
@@ -199,11 +199,11 @@ const client = new ApolloClient({
             __typename,
           }
 
-          updatedCartItems = cartItems.map(cartItem =>
+          updatedCartItems = cartItems.map((cartItem) =>
             cartItem.id === id ? cartItemToUpdate : cartItem,
           )
         } else {
-          updatedCartItems = cartItems.filter(cartItem => cartItem.id !== id)
+          updatedCartItems = cartItems.filter((cartItem) => cartItem.id !== id)
         }
         cache.writeData({ data: { cartItems: updatedCartItems } })
         return cartItemToUpdate
@@ -236,7 +236,7 @@ const client = new ApolloClient({
         `
         const { cartItems } = cache.readQuery({ query })
         const updatedCartItems = cartItems.filter(
-          cartItem => cartItem.id !== id,
+          (cartItem) => cartItem.id !== id,
         )
 
         // tslint:disable-next-line: no-shadowed-variable
@@ -279,7 +279,7 @@ export default () => {
   return (
     <ApolloProvider client={client}>
       <AppNavigationContainer
-        ref={navigatorRef => {
+        ref={(navigatorRef) => {
           NavigationService.setTopLevelNavigator(navigatorRef)
         }}
       />

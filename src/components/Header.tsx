@@ -9,7 +9,14 @@ import {
 } from 'react-native'
 import { commonStyles } from '../utils/constants'
 
-export default props => (
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    marginTop: Constants.statusBarHeight,
+  },
+})
+
+export default (props) => (
   <View
     style={[
       styles.container,
@@ -43,10 +50,3 @@ export default props => (
     )}
   </View>
 )
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    marginTop: Constants.statusBarHeight,
-  },
-})

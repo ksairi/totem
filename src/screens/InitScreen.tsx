@@ -17,6 +17,28 @@ import { fontFamily } from '../utils/constants'
 import { getImageUrl } from '../utils/functions'
 import Error from './../components/Error'
 
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: 'white',
+    alignItems: 'flex-start',
+    justifyContent: 'center',
+  },
+  welcomeContainer: {
+    flex: 0.5,
+    paddingLeft: 30,
+  },
+  img: {
+    width: Dimensions.get('window').width - 20,
+    height: Dimensions.get('window').height - 230,
+    alignSelf: 'center',
+  },
+  imgContainer: {
+    flex: 3.5,
+    alignSelf: 'center',
+  },
+})
+
 const GET_DESTACADOS = gql`
   {
     destacados {
@@ -32,7 +54,7 @@ const onPressImg = (navigation, section) => () => {
   navigation.navigate('HomeScreen', { section })
 }
 
-const onPressScreen = navigation => () => {
+const onPressScreen = (navigation) => () => {
   navigation.navigate('HomeScreen')
 }
 
@@ -117,25 +139,3 @@ export default ({ navigation }) => {
     showDestacados(data.destacados, navigation)
   )
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: 'white',
-    alignItems: 'flex-start',
-    justifyContent: 'center',
-  },
-  welcomeContainer: {
-    flex: 0.5,
-    paddingLeft: 30,
-  },
-  img: {
-    width: Dimensions.get('window').width - 20,
-    height: Dimensions.get('window').height - 230,
-    alignSelf: 'center',
-  },
-  imgContainer: {
-    flex: 3.5,
-    alignSelf: 'center',
-  },
-})

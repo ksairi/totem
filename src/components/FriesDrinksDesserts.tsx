@@ -7,7 +7,34 @@ import Fries from '../components/Fries'
 import { colors, commonStyles, fontFamily } from '../utils/constants'
 import { ADD_PRODUCT_TO_CART } from '../utils/gql'
 
-export default props => {
+const styles = StyleSheet.create({
+  buttons: {
+    flexDirection: 'row',
+    flex: 0.7,
+  },
+  addMore: {
+    backgroundColor: '#3f0913',
+    fontFamily: fontFamily.goboldBold,
+    fontSize: 12,
+    color: 'white',
+    borderBottomLeftRadius: 10,
+    textAlign: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+  },
+  finish: {
+    backgroundColor: colors.backgroundSelected,
+    fontFamily: fontFamily.goboldBold,
+    fontSize: 12,
+    color: 'white',
+    borderBottomRightRadius: 10,
+    textAlign: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+  },
+})
+
+export default (props) => {
   const [addCartItem] = useMutation(ADD_PRODUCT_TO_CART)
 
   const [selectedFries, setSelectedFries] = useState({
@@ -96,7 +123,7 @@ export default props => {
           </TouchableOpacity>
           <TouchableOpacity style={{ flex: 1 }} onPress={takeToCart}>
             <Text style={styles.finish}>
-              {loading ? 'Finalizando Pedido' : 'Finalizar pedido'} >>>
+              {loading ? 'Finalizando Pedido' : 'Finalizar pedido'} &gt;&gt;&gt;
             </Text>
           </TouchableOpacity>
         </View>
@@ -104,30 +131,3 @@ export default props => {
     </Modal>
   )
 }
-
-const styles = StyleSheet.create({
-  buttons: {
-    flexDirection: 'row',
-    flex: 0.7,
-  },
-  addMore: {
-    backgroundColor: '#3f0913',
-    fontFamily: fontFamily.goboldBold,
-    fontSize: 12,
-    color: 'white',
-    borderBottomLeftRadius: 10,
-    textAlign: 'center',
-    justifyContent: 'center',
-    paddingVertical: 10,
-  },
-  finish: {
-    backgroundColor: colors.backgroundSelected,
-    fontFamily: fontFamily.goboldBold,
-    fontSize: 12,
-    color: 'white',
-    borderBottomRightRadius: 10,
-    textAlign: 'center',
-    justifyContent: 'center',
-    paddingVertical: 10,
-  },
-})

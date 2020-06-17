@@ -5,6 +5,36 @@ import { Image, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 import { commonStyles, fontFamily } from '../utils/constants'
 
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    flexDirection: 'row',
+    paddingBottom: 10,
+  },
+  cartItemContainer: { flexDirection: 'row' },
+  description: {
+    width: 100,
+    flexWrap: 'wrap',
+  },
+  fixWidth: {
+    width: 200,
+    flexWrap: 'wrap',
+  },
+  cartItemDetails: {
+    fontFamily: fontFamily.goboldBold,
+    fontSize: 12,
+  },
+  leftRounded: {
+    borderBottomLeftRadius: 5,
+    borderTopLeftRadius: 5,
+  },
+  rightRounded: {
+    borderBottomRightRadius: 5,
+    borderTopRightRadius: 5,
+  },
+  productDetails: {},
+})
+
 const UPDATE_CART_ITEM_QTY = gql`
   mutation UpdateCartItem(
     $id: Int!
@@ -62,12 +92,12 @@ const RESET_CART = gql`
   }
 `
 
-export default props => {
+export default (props) => {
   const [updateCartItem] = useMutation(UPDATE_CART_ITEM_QTY)
   const [removeCartItem] = useMutation(REMOVE_CART_ITEM)
   const [resetCart] = useMutation(RESET_CART)
   const updateCartItemCallback = useCallback(
-    cartItem => () => {
+    (cartItem) => () => {
       updateCartItem({
         variables: {
           id: cartItem.id,
@@ -96,7 +126,7 @@ export default props => {
     [],
   )
   const removeCartIemCallback = useCallback(
-    id => () => {
+    (id) => () => {
       removeCartItem({ variables: { id } })
     },
     [],
@@ -119,7 +149,7 @@ export default props => {
       ]}>
       <ScrollView style={{ flex: 3, marginRight: 5 }}>
         {props.cartItems &&
-          props.cartItems.map(cartItem => (
+          props.cartItems.map((cartItem) => (
             <View key={cartItem.id}>
               <View
                 key={cartItem.id}
@@ -262,33 +292,3 @@ export default props => {
     </View>
   )
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    flexDirection: 'row',
-    paddingBottom: 10,
-  },
-  cartItemContainer: { flexDirection: 'row' },
-  description: {
-    width: 100,
-    flexWrap: 'wrap',
-  },
-  fixWidth: {
-    width: 200,
-    flexWrap: 'wrap',
-  },
-  cartItemDetails: {
-    fontFamily: fontFamily.goboldBold,
-    fontSize: 12,
-  },
-  leftRounded: {
-    borderBottomLeftRadius: 5,
-    borderTopLeftRadius: 5,
-  },
-  rightRounded: {
-    borderBottomRightRadius: 5,
-    borderTopRightRadius: 5,
-  },
-  productDetails: {},
-})
