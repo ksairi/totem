@@ -1,12 +1,6 @@
 import React from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
-export default props => (
-  <View style={styles.container}>
-    <Text>{props.text || 'Error de conexion al servidor.'}</Text>
-  </View>
-)
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -15,3 +9,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 })
+
+export default (props) => (
+  <View style={styles.container}>
+    <Text>{props.text || 'Error de conexion al servidor.'}</Text>
+  </View>
+)

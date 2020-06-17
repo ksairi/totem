@@ -6,6 +6,35 @@ import { TouchableOpacity } from 'react-native-gesture-handler'
 import Error from '../components/Error'
 import { getImageUrl } from '../utils/functions'
 
+const styles = StyleSheet.create({
+  container: {
+    paddingLeft: 20,
+  },
+  specialContainer: { paddingBottom: 10 },
+
+  firstContainer: {},
+  secondContainer: {
+    flexDirection: 'row',
+  },
+  img: {
+    height: 100,
+    width: 120,
+    marginRight: 5,
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
+    borderTopRightRadius: 20,
+    borderTopLeftRadius: 20,
+  },
+  firstImage: {
+    height: 200,
+    width: 250,
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
+    borderTopRightRadius: 20,
+    borderTopLeftRadius: 20,
+  },
+})
+
 const GET_SPECIALS = gql`
   {
     destacados {
@@ -15,10 +44,10 @@ const GET_SPECIALS = gql`
   }
 `
 
-export default props => {
+export default (props) => {
   const { loading, error, data } = useQuery(GET_SPECIALS)
   const getFirstSpecial = useCallback(
-    special => (
+    (special) => (
       <TouchableOpacity key={special.id} style={[styles.specialContainer]}>
         <Image
           style={[styles.img, styles.firstImage]}
@@ -31,8 +60,8 @@ export default props => {
     [],
   )
   const getOtherSpecials = useCallback(
-    specials =>
-      specials.map(special => (
+    (specials) =>
+      specials.map((special) => (
         <TouchableOpacity key={special.id} style={[styles.specialContainer]}>
           <Image
             style={[styles.img]}
@@ -65,32 +94,3 @@ export default props => {
     </View>
   )
 }
-
-const styles = StyleSheet.create({
-  container: {
-    paddingLeft: 20,
-  },
-  specialContainer: { paddingBottom: 10 },
-
-  firstContainer: {},
-  secondContainer: {
-    flexDirection: 'row',
-  },
-  img: {
-    height: 100,
-    width: 120,
-    marginRight: 5,
-    borderBottomLeftRadius: 20,
-    borderBottomRightRadius: 20,
-    borderTopRightRadius: 20,
-    borderTopLeftRadius: 20,
-  },
-  firstImage: {
-    height: 200,
-    width: 250,
-    borderBottomLeftRadius: 20,
-    borderBottomRightRadius: 20,
-    borderTopRightRadius: 20,
-    borderTopLeftRadius: 20,
-  },
-})

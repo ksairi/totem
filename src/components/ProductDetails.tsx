@@ -13,7 +13,54 @@ import { commonStyles, fontFamily } from '../utils/constants'
 import { isANumber } from '../utils/functions'
 import { ADD_PRODUCT_TO_CART } from '../utils/gql'
 
-export default props => {
+const styles = StyleSheet.create({
+  detailsContainer: {
+    paddingVertical: 10,
+  },
+
+  priceText: {
+    fontFamily: fontFamily.goboldBold,
+    fontSize: 11,
+  },
+  descriptionText: {
+    fontFamily: fontFamily.fontanaLight,
+    fontSize: 13,
+    textAlign: 'center',
+    paddingTop: 10,
+    width: 100,
+    flexWrap: 'wrap',
+  },
+  priceBackground: {
+    height: 32,
+    width: 47,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flex: 1,
+  },
+  buttonsContainer: {
+    flexDirection: 'row',
+  },
+  backContainer: {
+    flex: 1,
+    backgroundColor: '#efc33e',
+    borderBottomLeftRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 30,
+  },
+  continueContainer: {
+    flex: 2,
+    backgroundColor: '#3f0913',
+    borderBottomRightRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 30,
+  },
+  back: { fontFamily: fontFamily.goboldBold, color: 'white', fontSize: 16 },
+  continue: { fontFamily: fontFamily.goboldBold, color: 'white', fontSize: 16 },
+})
+
+export default (props) => {
   const [addCartItem] = useMutation(ADD_PRODUCT_TO_CART)
 
   const [details, setDetails] = useState({
@@ -45,7 +92,7 @@ export default props => {
           props.productPrice +
           (details &&
             Object.values(details).reduce(
-              (acc: number, curr: any) =>
+              (acc: number, curr) =>
                 curr && isANumber(curr.price)
                   ? acc + parseFloat(curr.price)
                   : 0,
@@ -57,18 +104,26 @@ export default props => {
     props.onContinueProductDetails()
   }, [details])
 
+  const {
+    descripcion,
+    tiposCocciones,
+    tiposPanes,
+    aderezos,
+    agregados,
+  } = props.product
+
   const getModalHeight = useCallback(() => {
     const qtyProductDetails = [
       tiposCocciones,
       tiposPanes,
       aderezos,
       agregados,
-    ].filter(detail => detail.length).length
+    ].filter((detail) => detail.length).length
     return qtyProductDetails * 130
   }, [])
   const onItemSelectedCallback = useCallback(
     (productDetailId, ids, description, price) => {
-      setDetails(prevDetails => {
+      setDetails((prevDetails) => {
         let detailsCopy = {
           cookedState: null,
           breadId: null,
@@ -96,13 +151,6 @@ export default props => {
     [],
   )
 
-  const {
-    descripcion,
-    tiposCocciones,
-    tiposPanes,
-    aderezos,
-    agregados,
-  } = props.product
   return (
     <Modal animationType='slide' transparent={true} visible={props.visible}>
       <View style={[commonStyles.modal, { height: getModalHeight() }]}>
@@ -184,57 +232,10 @@ export default props => {
           <TouchableOpacity
             onPress={continueCallback}
             style={[styles.continueContainer]}>
-            <Text style={styles.continue}>CONTINUAR ></Text>
+            <Text style={styles.continue}>CONTINUAR &gt;</Text>
           </TouchableOpacity>
         </View>
       </View>
     </Modal>
   )
 }
-
-const styles = StyleSheet.create({
-  detailsContainer: {
-    paddingVertical: 10,
-  },
-
-  priceText: {
-    fontFamily: fontFamily.goboldBold,
-    fontSize: 11,
-  },
-  descriptionText: {
-    fontFamily: fontFamily.fontanaLight,
-    fontSize: 13,
-    textAlign: 'center',
-    paddingTop: 10,
-    width: 100,
-    flexWrap: 'wrap',
-  },
-  priceBackground: {
-    height: 32,
-    width: 47,
-    justifyContent: 'center',
-    alignItems: 'center',
-    flex: 1,
-  },
-  buttonsContainer: {
-    flexDirection: 'row',
-  },
-  backContainer: {
-    flex: 1,
-    backgroundColor: '#efc33e',
-    borderBottomLeftRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 30,
-  },
-  continueContainer: {
-    flex: 2,
-    backgroundColor: '#3f0913',
-    borderBottomRightRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 30,
-  },
-  back: { fontFamily: fontFamily.goboldBold, color: 'white', fontSize: 16 },
-  continue: { fontFamily: fontFamily.goboldBold, color: 'white', fontSize: 16 },
-})

@@ -6,6 +6,18 @@ import { TouchableOpacity } from 'react-native-gesture-handler'
 import Error from '../components/Error'
 import { colors, commonStyles, fontFamily } from '../utils/constants'
 
+const styles = StyleSheet.create({
+  container: {
+    justifyContent: 'center',
+  },
+  categoryContainer: { marginVertical: 12 },
+  categoryText: {
+    fontFamily: fontFamily.goboldBold,
+    fontSize: 13,
+    textAlign: 'center',
+  },
+})
+
 const GET_CATEGORIES = gql`
   {
     gruposProductos {
@@ -41,11 +53,11 @@ const GET_CATEGORIES = gql`
   }
 `
 
-export default props => {
+export default (props) => {
   const { loading, error, data } = useQuery(GET_CATEGORIES)
 
   const categoryOnPress = useCallback(
-    grupoProducto => () => {
+    (grupoProducto) => () => {
       props.onCategorySelected(grupoProducto)
     },
     [],
@@ -62,7 +74,7 @@ export default props => {
         props.style,
         props.dimOpacity ? commonStyles.dimpOpacity : null,
       ]}>
-      {data.gruposProductos.map(grupoProducto => (
+      {data.gruposProductos.map((grupoProducto) => (
         <TouchableOpacity
           key={grupoProducto.id}
           onPress={categoryOnPress(grupoProducto)}
@@ -84,15 +96,3 @@ export default props => {
     </View>
   )
 }
-
-const styles = StyleSheet.create({
-  container: {
-    justifyContent: 'center',
-  },
-  categoryContainer: { marginVertical: 12 },
-  categoryText: {
-    fontFamily: fontFamily.goboldBold,
-    fontSize: 13,
-    textAlign: 'center',
-  },
-})

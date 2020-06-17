@@ -17,6 +17,46 @@ import {
   // createMercadoPagoQROrder,
 } from '../utils/functions'
 
+const styles = StyleSheet.create({
+  instructions: {
+    fontFamily: fontFamily.fontanaLight,
+    fontSize: 15,
+    textAlign: 'center',
+    alignSelf: 'center',
+    paddingBottom: 10,
+  },
+  buttons: {
+    flexDirection: 'row',
+    flex: 0.5,
+    marginTop: 10,
+  },
+  cancel: {
+    backgroundColor: '#3f0913',
+    fontFamily: fontFamily.goboldBold,
+    fontSize: 12,
+    color: 'white',
+    borderBottomLeftRadius: 5,
+    borderTopLeftRadius: 5,
+    textAlign: 'center',
+    justifyContent: 'center',
+    paddingVertical: 5,
+    width: 80,
+  },
+  paycash: {
+    width: 135,
+    backgroundColor: colors.backgroundSelected,
+    fontFamily: fontFamily.goboldBold,
+    fontSize: 12,
+    color: 'white',
+    borderBottomRightRadius: 5,
+    borderTopRightRadius: 5,
+    textAlign: 'center',
+    justifyContent: 'center',
+    paddingVertical: 5,
+    paddingHorizontal: 30,
+  },
+})
+
 const GET_CART_ITEMS = gql`
   {
     cartItems @client {
@@ -70,7 +110,7 @@ export default ({ navigation }) => {
       try {
         if (cartItemsData.cartItems.length) {
           setOrderCreated(true)
-          //const result = await createMercadoPagoQROrder(cartItemsData.cartItems)
+          // const result = await createMercadoPagoQROrder(cartItemsData.cartItems)
           // if (result.id) {
           //   setOrderCreated(true)
           // }
@@ -161,43 +201,3 @@ export default ({ navigation }) => {
     </>
   )
 }
-
-const styles = StyleSheet.create({
-  instructions: {
-    fontFamily: fontFamily.fontanaLight,
-    fontSize: 15,
-    textAlign: 'center',
-    alignSelf: 'center',
-    paddingBottom: 10,
-  },
-  buttons: {
-    flexDirection: 'row',
-    flex: 0.5,
-    marginTop: 10,
-  },
-  cancel: {
-    backgroundColor: '#3f0913',
-    fontFamily: fontFamily.goboldBold,
-    fontSize: 12,
-    color: 'white',
-    borderBottomLeftRadius: 5,
-    borderTopLeftRadius: 5,
-    textAlign: 'center',
-    justifyContent: 'center',
-    paddingVertical: 5,
-    width: 80,
-  },
-  paycash: {
-    width: 135,
-    backgroundColor: colors.backgroundSelected,
-    fontFamily: fontFamily.goboldBold,
-    fontSize: 12,
-    color: 'white',
-    borderBottomRightRadius: 5,
-    borderTopRightRadius: 5,
-    textAlign: 'center',
-    justifyContent: 'center',
-    paddingVertical: 5,
-    paddingHorizontal: 30,
-  },
-})

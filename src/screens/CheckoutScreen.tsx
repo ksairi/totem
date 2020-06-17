@@ -14,6 +14,32 @@ import Cart from '../components/Cart'
 import Header from '../components/Header'
 import { commonStyles, fontFamily } from '../utils/constants'
 
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    flex: 2,
+    width: Dimensions.get('window').width,
+  },
+  label: {
+    fontFamily: fontFamily.goboldBold,
+    fontSize: 14,
+  },
+  input: {
+    borderWidth: 0.3,
+    borderColor: 'black',
+    borderRadius: 5,
+  },
+  payTypeWrapper: {
+    borderRadius: 10,
+    paddingRight: 20,
+  },
+  payType: {
+    width: 100,
+    height: 100,
+    borderRadius: 5,
+  },
+})
+
 const GET_CART_ITEMS = gql`
   {
     cartItems @client {
@@ -164,29 +190,3 @@ export default ({ navigation }) => {
     </View>
   )
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    flex: 2,
-    width: Dimensions.get('window').width,
-  },
-  label: {
-    fontFamily: fontFamily.goboldBold,
-    fontSize: 14,
-  },
-  input: {
-    borderWidth: 0.3,
-    borderColor: 'black',
-    borderRadius: 5,
-  },
-  payTypeWrapper: {
-    borderRadius: 10,
-    paddingRight: 20,
-  },
-  payType: {
-    width: 100,
-    height: 100,
-    borderRadius: 5,
-  },
-})

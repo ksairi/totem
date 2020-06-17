@@ -1,10 +1,11 @@
 {
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
-    "typecheck": "tsc --noUnusedLocals && rm -rf dist",
-    "lint": "tslint --project tsconfig.json -c tslint.commit.json --fix",
+    "lint": "eslint './**/*.{tsx,ts}' --fix",
     "start": "expo start",
-    "android": "expo start --android & cd ~/Library/Android/sdk/emulator && ./emulator @Tab_A_2017_API_27 && cd -",
+    "start-android-em": "cd ~/Library/Android/sdk/emulator && ./emulator @Tab_A_2017_API_27 && cd -",
+    "android": "expo start --android",
+    "setup-android": "adb reverse tcp:4002 tcp:4002 && adb reverse tcp:4001 tcp:4001",
     "ios": "open 'rndebugger://set-debugger-loc?host=localhost&port=19001' && expo start --ios",
     "web": "expo start --web",
     "eject": "expo eject"
@@ -19,41 +20,43 @@
   },
   "lint-staged": {
     "*.{ts,tsx}": [
-      "node_modules/tslint/bin/tslint --project tsconfig.json -c tslint.commit.json --fix",
-      "node_modules/prettier/bin-prettier.js --write",
-      "git add"
+      "yarn lint --"
     ]
   },
   "husky": {
     "hooks": {
-      "pre-commit": "lint-staged && yarn typecheck"
+      "pre-commit": "lint-staged"
     }
   },
   "dependencies": {
     "@apollo/react-hooks": "^3.0.0",
     "apollo-boost": "^0.4.4",
-    "expo": "^34.0.1",
-    "expo-linear-gradient": "~6.0.0",
+    "expo": "^37.0.0",
+    "expo-linear-gradient": "8.1.0",
     "graphql": "^14.4.2",
     "react": "16.8.3",
-    "react-native": "https://github.com/expo/react-native/archive/sdk-34.0.0.tar.gz",
+    "react-native": "https://github.com/expo/react-native/archive/sdk-37.0.0.tar.gz",
     "react-native-auto-height-image": "^1.1.1",
-    "react-native-gesture-handler": "~1.3.0",
+    "react-native-gesture-handler": "1.6.0",
     "react-navigation": "^3.12.1"
   },
   "devDependencies": {
     "@types/react": "^16.8.23",
     "@types/react-native": "^0.57.65",
-    "babel-preset-expo": "^6.0.0",
-    "husky": "^2.2.0",
-    "lint-staged": "^8.1.5",
-    "prettier": "1.18.2",
-    "ts-node": "^8.1.0",
-    "tslint": "^5.16.0",
-    "tslint-config-prettier": "^1.18.0",
-    "tslint-etc": "^1.5.2",
-    "tslint-no-circular-imports": "^0.6.2",
-    "typescript": "^3.4.5"
+    "babel-preset-expo": "^8.2.1",
+    "babel-plugin-module-resolver": "4.0.0",
+    "eslint": "^6.8.0",
+    "eslint-config-prettier": "^6.11.0",
+    "eslint-plugin-import": "^2.20.2",
+    "eslint-plugin-prettier": "^3.1.3",
+    "eslint-plugin-react": "^7.19.0",
+    "husky": "^4.2.5",
+    "jest-expo": "^37.0.0",
+    "lint-staged": "^10.2.2",
+    "prettier": "^2.0.5",
+    "typescript": "^3.4.5",
+    "@typescript-eslint/eslint-plugin": "^3.1.0",
+    "@typescript-eslint/parser": "^3.1.0"
   },
   "private": true
 }
