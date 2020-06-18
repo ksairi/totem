@@ -2,7 +2,7 @@
 
 import { mercadoPagoData } from '../utils/constants'
 export const getMainServerUrl = () =>
-  __DEV__ ? `http://localhost:4000` : 'http://production.com:4000'
+  __DEV__ ? `http://localhost:4002` : 'http://production.com:4002'
 
 export const getImageServerUrl = () =>
   __DEV__

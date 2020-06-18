@@ -98,7 +98,6 @@ export default (props) => {
   const onFriesSelect = useCallback(
     (friesItem, addonItem) => () => {
       if (addonItem) {
-        // tslint:disable-next-line: no-shadowed-variable
         props.setSelectedFries((selectedFries) => ({
           ...selectedFries,
           addon:
@@ -111,7 +110,6 @@ export default (props) => {
                 },
         }))
       } else {
-        // tslint:disable-next-line: no-shadowed-variable
         props.setSelectedFries((selectedFries) => ({
           ...selectedFries,
           fries:
@@ -150,16 +148,15 @@ export default (props) => {
   const friesAddons =
     data && data.papasFritas
       ? new Set<string>(
-          data.papasFritas.map((fries) =>
-            fries.agregados
-              .map(({ id, descripcion, precio }) =>
+          data.papasFritas
+            .map((fries) =>
+              fries.agregados.map(({ id, descripcion, precio }) =>
                 JSON.stringify({ id, descripcion, precio }),
-              )
-              .flat(),
-          ),
+              ),
+            )
+            .flat(),
         )
       : new Set<string>()
-
   if (loading) {
     return <ActivityIndicator />
   }

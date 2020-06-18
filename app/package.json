@@ -5,7 +5,7 @@
     "start": "expo start",
     "start-android-em": "cd ~/Library/Android/sdk/emulator && ./emulator @Tab_A_2017_API_27 && cd -",
     "android": "expo start --android",
-    "setup-android": "adb reverse tcp:4000 tcp:4000 && adb reverse tcp:4001 tcp:4001",
+    "setup-android": "adb reverse tcp:4002 tcp:4002 && adb reverse tcp:4001 tcp:4001",
     "ios": "open 'rndebugger://set-debugger-loc?host=localhost&port=19001' && expo start --ios",
     "web": "expo start --web",
     "eject": "expo eject"

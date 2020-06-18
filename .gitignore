@@ -1,11 +1,4 @@
-node_modules/**/*
-.expo/*
-npm-debug.*
-*.jks
-*.p8
-*.p12
-*.key
-*.mobileprovision
-*.orig.*
-web-build/
-web-report/
+app/node_modules
+app/.expo
+server/node_modules
+server/imgs
