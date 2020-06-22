@@ -1,25 +1,25 @@
-import { useQuery } from '@apollo/react-hooks'
-import { gql } from 'apollo-boost'
-import React, { useCallback, useState } from 'react'
-import { Dimensions, Image, StyleSheet, Text, View } from 'react-native'
-import Cart from '../components/Cart'
-import Categories from '../components/Categories'
-import Divider from '../components/Divider'
-import FriesDrinksDesserts from '../components/FriesDrinksDesserts'
-import Header from '../components/Header'
-import ProductDetails from '../components/ProductDetails'
-import Products from '../components/Products'
-import Promotions from '../components/Promotions'
-import Specials from 'components/Specials'
-import { colors, commonStyles, fontFamily } from '../utils/constants'
+import { useQuery } from "@apollo/react-hooks";
+import { gql } from "apollo-boost";
+import React, { useCallback, useState } from "react";
+import { Dimensions, Image, StyleSheet, Text, View } from "react-native";
+import Cart from "../components/Cart";
+import Categories from "../components/Categories";
+import Divider from "../components/Divider";
+import FriesDrinksDesserts from "../components/FriesDrinksDesserts";
+import Header from "../components/Header";
+import ProductDetails from "../components/ProductDetails";
+import Products from "../components/Products";
+import Promotions from "../components/Promotions";
+import Specials from "components/Specials";
+import { colors, commonStyles, fontFamily } from "../utils/constants";
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
+    flexDirection: "row",
     flex: 2,
-    width: Dimensions.get('window').width,
+    width: Dimensions.get("window").width,
   },
-})
+});
 
 const GET_PROMOTIONS = gql`
   {
@@ -28,7 +28,7 @@ const GET_PROMOTIONS = gql`
       descripcion
     }
   }
-`
+`;
 
 const GET_CART_ITEMS = gql`
   {
@@ -47,57 +47,58 @@ const GET_CART_ITEMS = gql`
       dessert
     }
   }
-`
+`;
 
 export default ({ navigation }) => {
   const { loading: loadingPromotions, data: promotionsData } = useQuery(
-    GET_PROMOTIONS,
-  )
+    GET_PROMOTIONS
+  );
   const { loading: loadingCartItems, data: cartItemsData } = useQuery(
-    GET_CART_ITEMS,
-  )
-  const [categorySelected, setCategorySelected] = useState(null)
-  const [selectedProduct, setSelectedProduct] = useState(null)
-  const [showFDDscreen, setShowFDDscreen] = useState(false)
+    GET_CART_ITEMS
+  );
+  const [categorySelected, setCategorySelected] = useState(null);
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [showFDDscreen, setShowFDDscreen] = useState(false);
 
   const categoryOnPress = useCallback((grupoProducto) => {
-    setCategorySelected(grupoProducto)
-  }, [])
+    setCategorySelected(grupoProducto);
+  }, []);
   const onProductSelected = useCallback((product) => {
-    setSelectedProduct(product)
-  }, [])
+    setSelectedProduct(product);
+  }, []);
 
   const onCancelProductDetails = useCallback(() => {
-    setSelectedProduct(null)
-  }, [])
+    setSelectedProduct(null);
+  }, []);
 
   const onContinueProductDetails = useCallback(() => {
-    setSelectedProduct(null)
-    setShowFDDscreen(true)
-  }, [])
+    setSelectedProduct(null);
+    setShowFDDscreen(true);
+  }, []);
   const onCancelFDD = useCallback(() => {
-    setShowFDDscreen(false)
-  }, [])
+    setShowFDDscreen(false);
+  }, []);
 
   const dimOpacity = useCallback(() => selectedProduct || showFDDscreen, [
     selectedProduct,
     showFDDscreen,
-  ])
+  ]);
 
   const clearCategorySelected = () => {
-    setCategorySelected(null)
-  }
+    setCategorySelected(null);
+  };
   const goToCheckout = () => {
-    clearCategorySelected()
-    navigation.navigate('CheckoutScreen')
-  }
+    clearCategorySelected();
+    navigation.navigate("CheckoutScreen");
+  };
 
   return (
     <View
       style={[
         { flex: 1 },
         selectedProduct ? { backgroundColor: colors.dim } : {},
-      ]}>
+      ]}
+    >
       <Header
         style={{ flex: 1.3 }}
         imageStyle={{ height: 80 }}
@@ -109,7 +110,8 @@ export default ({ navigation }) => {
         style={[
           { paddingHorizontal: commonStyles.commonHPadding },
           styles.container,
-        ]}>
+        ]}
+      >
         <View style={{ paddingRight: 10, flex: 0.3 }}>
           <Categories
             style={{}}
@@ -148,17 +150,18 @@ export default ({ navigation }) => {
               fontFamily: fontFamily.goboldBold,
               fontSize: 19,
               paddingHorizontal: commonStyles.commonHPadding,
-            }}>
+            }}
+          >
             PROMOCIONES
           </Text>
           <Image
-            style={{ width: Dimensions.get('window').width, height: 25 }}
-            source={require('../../assets/imgs/footer.png')}
+            style={{ width: Dimensions.get("window").width, height: 25 }}
+            source={require("../../assets/imgs/footer.png")}
           />
           <Promotions data={promotionsData.promociones} />
           <Image
-            style={{ width: Dimensions.get('window').width, height: 5 }}
-            source={require('../../assets/imgs/header.jpg')}
+            style={{ width: Dimensions.get("window").width, height: 5 }}
+            source={require("../../assets/imgs/header.jpg")}
           />
         </View>
       ) : (
@@ -172,15 +175,16 @@ export default ({ navigation }) => {
               },
 
               dimOpacity() ? commonStyles.dimpOpacity : null,
-            ]}>
+            ]}
+          >
             TU PEDIDO
           </Text>
           <Image
             style={[
-              { width: Dimensions.get('window').width, height: 25 },
+              { width: Dimensions.get("window").width, height: 25 },
               dimOpacity() ? commonStyles.dimpOpacity : null,
             ]}
-            source={require('../../assets/imgs/footer.png')}
+            source={require("../../assets/imgs/footer.png")}
           />
         </>
       )}
@@ -188,7 +192,7 @@ export default ({ navigation }) => {
       {!loadingCartItems && cartItemsData.cartItems.length > 0 ? (
         <>
           <Cart
-            style={{
+            viewStyle={{
               flex: 0.6,
               paddingHorizontal: commonStyles.commonHPadding,
               marginTop: 10,
@@ -200,8 +204,8 @@ export default ({ navigation }) => {
             clearCategorySelected={clearCategorySelected}
           />
           <Image
-            style={{ width: Dimensions.get('window').width, height: 5 }}
-            source={require('../../assets/imgs/header.jpg')}
+            style={{ width: Dimensions.get("window").width, height: 5 }}
+            source={require("../../assets/imgs/header.jpg")}
           />
         </>
       ) : (
@@ -210,11 +214,12 @@ export default ({ navigation }) => {
             style={[
               {
                 fontFamily: fontFamily.fontanaSemibold,
-                alignSelf: 'center',
+                alignSelf: "center",
                 padding: 20,
               },
               dimOpacity ? commonStyles.dimpOpacity : null,
-            ]}>
+            ]}
+          >
             Pedido Vacío
           </Text>
         )
@@ -238,5 +243,5 @@ export default ({ navigation }) => {
         />
       )}
     </View>
-  )
-}
+  );
+};

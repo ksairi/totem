@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useState } from "react";
 import {
   Dimensions,
   Image,
@@ -6,43 +6,43 @@ import {
   Text,
   TouchableOpacity,
   View,
-} from 'react-native'
-import { fontFamily } from '../utils/constants'
-import { isANumber } from '../utils/functions'
+} from "react-native";
+import { fontFamily } from "../utils/constants";
+import { isANumber } from "../utils/functions";
 
 const styles = StyleSheet.create({
   container: {
-    justifyContent: 'flex-start',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    justifyContent: "flex-start",
+    flexDirection: "row",
+    flexWrap: "wrap",
     paddingLeft: 15,
   },
 
   titleContainer: {
-    flexDirection: 'row',
+    flexDirection: "row",
   },
   title: {
     fontFamily: fontFamily.goboldBold,
     fontSize: 12,
-    alignSelf: 'center',
+    alignSelf: "center",
   },
   free: {
     fontFamily: fontFamily.goboldBold,
     fontSize: 9,
-    color: '#5d1215',
+    color: "#5d1215",
     paddingLeft: 5,
-    alignSelf: 'center',
+    alignSelf: "center",
   },
   itemsContainer: {
-    flexDirection: 'row',
-    width: Dimensions.get('window').width * 0.57,
-    flexWrap: 'wrap',
-    justifyContent: 'center',
+    flexDirection: "row",
+    width: Dimensions.get("window").width * 0.57,
+    flexWrap: "wrap",
+    justifyContent: "center",
   },
   itemContainer: {
     paddingTop: 10,
     paddingLeft: 10,
-    alignItems: 'center',
+    alignItems: "center",
   },
 
   priceText: {
@@ -53,44 +53,44 @@ const styles = StyleSheet.create({
   descriptionText: {
     fontFamily: fontFamily.fontanaLight,
     fontSize: 13,
-    textAlign: 'center',
+    textAlign: "center",
     paddingTop: 10,
     width: 100,
-    flexWrap: 'wrap',
+    flexWrap: "wrap",
   },
   selected: {
-    color: 'black',
+    color: "black",
   },
   description: {
     fontFamily: fontFamily.goboldBold,
     fontSize: 10,
-    textAlign: 'center',
-    color: '#414445',
+    textAlign: "center",
+    color: "#414445",
   },
   price: {
-    color: '#5d1215',
+    color: "#5d1215",
     fontSize: 10,
     fontFamily: fontFamily.goboldBold,
-    textAlign: 'right',
+    textAlign: "right",
     marginTop: -3,
     marginLeft: 5,
   },
-})
+});
 
 export default (props) => {
-  const [selected, setSelected] = useState([])
+  const [selected, setSelected] = useState([]);
   const addProductDetailCallback = useCallback(
     (item) => () => {
-      let newSelected = []
+      let newSelected = [];
       // tslint:disable-next-line: no-shadowed-variable
       setSelected((prevSelected) => {
         if (props.multiselect) {
           const itemFound = prevSelected.find(
-            (selectedItem) => selectedItem.id === item.id,
-          )
+            (selectedItem) => selectedItem.id === item.id
+          );
           newSelected = itemFound
             ? prevSelected.filter(
-                (selectedItem) => selectedItem.id !== itemFound.id,
+                (selectedItem) => selectedItem.id !== itemFound.id
               )
             : props.none &&
               (item.descripcion.toUpperCase() === props.none.toUpperCase() ||
@@ -98,58 +98,60 @@ export default (props) => {
                   prevSelected[0].descripcion.toUpperCase() ===
                     props.none.toUpperCase()))
             ? [item]
-            : [...prevSelected, item]
+            : [...prevSelected, item];
         } else {
-          newSelected = [item]
+          newSelected = [item];
         }
         props.onItemSelected(
           props.productDetailId,
           // tslint:disable-next-line: no-shadowed-variable
-          newSelected.map((item) => item.id).join(','),
+          newSelected.map((item) => item.id).join(","),
           // tslint:disable-next-line: no-shadowed-variable
           newSelected.map((item) => item.descripcion).toString(),
           newSelected.reduce(
             (acc, curr) => (isANumber(curr.precio) ? acc + curr.precio : 0),
-            0,
-          ),
-        )
-        return newSelected
-      })
+            0
+          )
+        );
+        return newSelected;
+      });
     },
-    [selected],
-  )
+    [selected]
+  );
   const isSelected = useCallback(
     (item) => selected.find((selectedItem) => selectedItem.id === item.id),
-    [selected],
-  )
+    [selected]
+  );
   return (
     <View style={[styles.container]}>
       <View style={styles.titleContainer}>
         <Text style={styles.title}>{props.title}</Text>
         {props.free && <Text style={styles.free}>SIN COSTO</Text>}
       </View>
-      <View style={{ flexDirection: 'row' }}>
+      <View style={{ flexDirection: "row" }}>
         <View style={styles.itemsContainer}>
           {props.items.map((item) => (
             <TouchableOpacity
               key={item.id}
               onPress={addProductDetailCallback(item)}
-              style={[styles.itemContainer]}>
+              style={[styles.itemContainer]}
+            >
               <View>
                 <Text
                   style={[
                     styles.description,
                     isSelected(item) ? styles.selected : null,
-                  ]}>
+                  ]}
+                >
                   {item.descripcion}
                 </Text>
                 {isSelected(item) && (
                   <View
                     style={{
-                      backgroundColor: '#5d1215',
+                      backgroundColor: "#5d1215",
                       height: 2,
                       width: item.descripcion.length * 3,
-                      alignSelf: 'center',
+                      alignSelf: "center",
                       marginBottom: 2,
                     }}
                   />
@@ -169,5 +171,5 @@ export default (props) => {
         />
       </View>
     </View>
-  )
-}
+  );
+};

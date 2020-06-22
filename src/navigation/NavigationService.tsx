@@ -1,9 +1,9 @@
-import { NavigationActions } from 'react-navigation'
+import { NavigationActions } from "react-navigation";
 
-let navigator
+let navigator;
 
 function setTopLevelNavigator(navigatorRef) {
-  navigator = navigatorRef
+  navigator = navigatorRef;
 }
 
 function navigate(routeName, params = {}) {
@@ -11,11 +11,11 @@ function navigate(routeName, params = {}) {
     NavigationActions.navigate({
       routeName,
       params,
-    }),
-  )
+    })
+  );
 }
 
 export default {
   navigate,
   setTopLevelNavigator,
-}
+};

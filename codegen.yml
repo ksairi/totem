@@ -1,0 +1,6 @@
+overwrite: true
+schema: "http://localhost:4002/gql"
+generates:
+  src/utils/schema.ts:
+    plugins:
+      - "typescript"

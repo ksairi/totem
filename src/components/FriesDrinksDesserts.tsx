@@ -1,59 +1,59 @@
-import { useMutation } from '@apollo/react-hooks'
-import React, { useCallback, useState } from 'react'
-import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
-import Desserts from '../components/Desserts'
-import Drinks from '../components/Drinks'
-import Fries from '../components/Fries'
-import { colors, commonStyles, fontFamily } from '../utils/constants'
-import { ADD_PRODUCT_TO_CART } from '../utils/gql'
+import { useMutation } from "@apollo/react-hooks";
+import React, { useCallback, useState } from "react";
+import { Modal, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import Desserts from "../components/Desserts";
+import Drinks from "../components/Drinks";
+import Fries from "../components/Fries";
+import { colors, commonStyles, fontFamily } from "../utils/constants";
+import { ADD_PRODUCT_TO_CART } from "../utils/gql";
 
 const styles = StyleSheet.create({
   buttons: {
-    flexDirection: 'row',
+    flexDirection: "row",
     flex: 0.7,
   },
   addMore: {
-    backgroundColor: '#3f0913',
+    backgroundColor: "#3f0913",
     fontFamily: fontFamily.goboldBold,
     fontSize: 12,
-    color: 'white',
+    color: "white",
     borderBottomLeftRadius: 10,
-    textAlign: 'center',
-    justifyContent: 'center',
+    textAlign: "center",
+    justifyContent: "center",
     paddingVertical: 10,
   },
   finish: {
     backgroundColor: colors.backgroundSelected,
     fontFamily: fontFamily.goboldBold,
     fontSize: 12,
-    color: 'white',
+    color: "white",
     borderBottomRightRadius: 10,
-    textAlign: 'center',
-    justifyContent: 'center',
+    textAlign: "center",
+    justifyContent: "center",
     paddingVertical: 10,
   },
-})
+});
 
 export default (props) => {
-  const [addCartItem] = useMutation(ADD_PRODUCT_TO_CART)
+  const [addCartItem] = useMutation(ADD_PRODUCT_TO_CART);
 
   const [selectedFries, setSelectedFries] = useState({
     fries: { id: null, description: null, price: null },
     addon: { id: null, description: null, price: null },
-  })
+  });
   const [selectedDrink, setSelectedDrink] = useState({
     type: { id: null, bebidas: [] },
     drink: { id: null, description: null, price: null, tamanios: [] },
     size: { id: null, description: null, price: null },
-  })
-  const [selectedDessert, setSelectedDessert] = useState(null)
-  const [loading, setLoading] = useState(false)
+  });
+  const [selectedDessert, setSelectedDessert] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   const hideModal = useCallback(() => {
-    props.onCancelFDD()
-  }, [])
+    props.onCancelFDD();
+  }, []);
   const takeToCart = useCallback(async () => {
-    setLoading(true)
+    setLoading(true);
     if (selectedFries.fries.id) {
       await addCartItem({
         variables: {
@@ -62,15 +62,15 @@ export default (props) => {
           fries: selectedFries.fries.description.concat(
             selectedFries.addon.id
               ? ` (${selectedFries.addon.description}) `
-              : '',
+              : ""
           ),
           qty: 1,
           price: parseFloat(
             selectedFries.fries.price +
-              (selectedFries.addon.price ? selectedFries.addon.price : 0),
+              (selectedFries.addon.price ? selectedFries.addon.price : 0)
           ),
         },
-      })
+      });
     }
 
     if (selectedDrink.drink.id) {
@@ -79,14 +79,14 @@ export default (props) => {
           drinkId: selectedDrink.drink.id,
           drinkSizeId: selectedDrink.size.id,
           drink: selectedDrink.drink.description
-            .concat(' en ')
+            .concat(" en ")
             .concat(selectedDrink.size.description),
           qty: 1,
           price: parseFloat(
-            selectedDrink.drink.price || selectedDrink.size.price,
+            selectedDrink.drink.price || selectedDrink.size.price
           ),
         },
-      })
+      });
     }
 
     if (selectedDessert) {
@@ -97,13 +97,13 @@ export default (props) => {
           qty: 1,
           price: parseFloat(selectedDessert.price),
         },
-      })
+      });
     }
-    setLoading(false)
-    props.onCancelFDD()
-  }, [selectedFries, selectedDrink, selectedDessert])
+    setLoading(false);
+    props.onCancelFDD();
+  }, [selectedFries, selectedDrink, selectedDessert]);
   return (
-    <Modal animationType='slide' transparent={true} visible={props.visible}>
+    <Modal animationType="slide" transparent={true} visible={props.visible}>
       <View style={[commonStyles.modal]}>
         <Fries
           setSelectedFries={setSelectedFries}
@@ -123,11 +123,11 @@ export default (props) => {
           </TouchableOpacity>
           <TouchableOpacity style={{ flex: 1 }} onPress={takeToCart}>
             <Text style={styles.finish}>
-              {loading ? 'Finalizando Pedido' : 'Finalizar pedido'} &gt;&gt;&gt;
+              {loading ? "Finalizando Pedido" : "Finalizar pedido"} &gt;&gt;&gt;
             </Text>
           </TouchableOpacity>
         </View>
       </View>
     </Modal>
-  )
-}
+  );
+};

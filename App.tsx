@@ -1,22 +1,22 @@
-import { ApolloProvider } from '@apollo/react-hooks'
-import { gql } from 'apollo-boost'
-import ApolloClient from 'apollo-boost'
-import { InMemoryCache } from 'apollo-cache-inmemory'
-import * as Font from 'expo-font'
-import { useEffect, useState } from 'react'
-import React from 'react'
-import { ActivityIndicator } from 'react-native'
-import AppNavigationContainer from './src/navigation/AppNavigationContainer'
-import NavigationService from './src/navigation/NavigationService'
-import { fontFamily } from './src/utils/constants'
-import { getMainServerUrl } from './src/utils/functions'
+import { ApolloProvider } from "@apollo/react-hooks";
+import { gql } from "apollo-boost";
+import ApolloClient from "apollo-boost";
+import { InMemoryCache } from "apollo-cache-inmemory";
+import * as Font from "expo-font";
+import { useEffect, useState } from "react";
+import React from "react";
+import { ActivityIndicator } from "react-native";
+import AppNavigationContainer from "./src/navigation/AppNavigationContainer";
+import NavigationService from "./src/navigation/NavigationService";
+import { fontFamily } from "./src/utils/constants";
+import { getMainServerUrl } from "./src/utils/functions";
 
-let nextTodoId = 0
-const inMemoryCache = new InMemoryCache()
+let nextTodoId = 0;
+const inMemoryCache = new InMemoryCache();
 const data = {
   cartItems: [],
-}
-inMemoryCache.writeData({ data })
+};
+inMemoryCache.writeData({ data });
 const client = new ApolloClient({
   uri: getMainServerUrl(),
   cache: inMemoryCache,
@@ -45,7 +45,7 @@ const client = new ApolloClient({
           dessertId = null,
           dessert = null,
         },
-        { cache },
+        { cache }
       ) => {
         const query = gql`
           query GetCartItems {
@@ -72,21 +72,20 @@ const client = new ApolloClient({
               dessert
             }
           }
-        `
-        const { cartItems } = cache.readQuery({ query })
+        `;
+        const { cartItems } = cache.readQuery({ query });
         const index = productId
           ? cartItems.findIndex((cartItem) => cartItem.productId === productId)
-          : -1
+          : -1;
         if (index >= 0) {
           const updadatedCartItems = Object.assign([...cartItems], {
             [index]: { ...cartItems[index], qty: cartItems[index].qty + 1 },
-          })
-          // tslint:disable-next-line: no-shadowed-variable
+          });
           const data = {
             cartItems: updadatedCartItems,
-          }
+          };
 
-          cache.writeData({ data })
+          cache.writeData({ data });
         } else {
           const newCartItem = {
             id: ++nextTodoId,
@@ -109,15 +108,15 @@ const client = new ApolloClient({
             dessertId,
             dessert,
             price,
-            __typename: 'CartItem',
-          }
+            __typename: "CartItem",
+          };
           // tslint:disable-next-line: no-shadowed-variable
           const data = {
             cartItems: [newCartItem, ...cartItems],
-          }
-          cache.writeData({ data })
+          };
+          cache.writeData({ data });
 
-          return newCartItem
+          return newCartItem;
         }
       },
       updateCartItem: (
@@ -144,7 +143,7 @@ const client = new ApolloClient({
           dessert = null,
           __typename = null,
         },
-        { cache },
+        { cache }
       ) => {
         const query = gql`
           query GetCartItems {
@@ -170,11 +169,11 @@ const client = new ApolloClient({
               price
             }
           }
-        `
-        const { cartItems } = cache.readQuery({ query })
+        `;
+        const { cartItems } = cache.readQuery({ query });
         // tslint:disable-next-line: no-shadowed-variable
-        let updatedCartItems = null
-        let cartItemToUpdate = null
+        let updatedCartItems = null;
+        let cartItemToUpdate = null;
         if (qty > 0) {
           cartItemToUpdate = {
             id,
@@ -197,16 +196,16 @@ const client = new ApolloClient({
             dessert,
             price,
             __typename,
-          }
+          };
 
           updatedCartItems = cartItems.map((cartItem) =>
-            cartItem.id === id ? cartItemToUpdate : cartItem,
-          )
+            cartItem.id === id ? cartItemToUpdate : cartItem
+          );
         } else {
-          updatedCartItems = cartItems.filter((cartItem) => cartItem.id !== id)
+          updatedCartItems = cartItems.filter((cartItem) => cartItem.id !== id);
         }
-        cache.writeData({ data: { cartItems: updatedCartItems } })
-        return cartItemToUpdate
+        cache.writeData({ data: { cartItems: updatedCartItems } });
+        return cartItemToUpdate;
       },
       removeCartItem: (_, { id }, { cache }) => {
         const query = gql`
@@ -233,56 +232,56 @@ const client = new ApolloClient({
               price
             }
           }
-        `
-        const { cartItems } = cache.readQuery({ query })
+        `;
+        const { cartItems } = cache.readQuery({ query });
         const updatedCartItems = cartItems.filter(
-          (cartItem) => cartItem.id !== id,
-        )
+          (cartItem) => cartItem.id !== id
+        );
 
         // tslint:disable-next-line: no-shadowed-variable
         const data = {
           cartItems: updatedCartItems,
-        }
-        cache.writeData({ data })
-        return null
+        };
+        cache.writeData({ data });
+        return null;
       },
       resetCart: (_, __, { cache }) => {
         // tslint:disable-next-line: no-shadowed-variable
         const data = {
           cartItems: [],
-        }
-        cache.writeData({ data })
-        return null
+        };
+        cache.writeData({ data });
+        return null;
       },
     },
   },
-})
+});
 
-client.onResetStore(async () => inMemoryCache.writeData({ data }))
+client.onResetStore(async () => inMemoryCache.writeData({ data }));
 
 export default () => {
-  const [fontsLoaded, setFontsLoaded] = useState(false)
+  const [fontsLoaded, setFontsLoaded] = useState(false);
   useEffect(() => {
     const fetchFonts = async () => {
       await Font.loadAsync({
-        [fontFamily.fontanaLight]: require('./assets/fonts/fontana-light.otf'),
-        [fontFamily.fontanaSemibold]: require('./assets/fonts/fontana-semibold.otf'),
-        [fontFamily.goboldBold]: require('./assets/fonts/gobold-bold.ttf'),
-      })
-      setFontsLoaded(true)
-    }
-    fetchFonts()
-  }, [])
+        [fontFamily.fontanaLight]: require("./assets/fonts/fontana-light.otf"),
+        [fontFamily.fontanaSemibold]: require("./assets/fonts/fontana-semibold.otf"),
+        [fontFamily.goboldBold]: require("./assets/fonts/gobold-bold.ttf"),
+      });
+      setFontsLoaded(true);
+    };
+    fetchFonts();
+  }, []);
   if (!fontsLoaded) {
-    return <ActivityIndicator size='large' color='#0000ff' />
+    return <ActivityIndicator size="large" color="#0000ff" />;
   }
   return (
     <ApolloProvider client={client}>
       <AppNavigationContainer
         ref={(navigatorRef) => {
-          NavigationService.setTopLevelNavigator(navigatorRef)
+          NavigationService.setTopLevelNavigator(navigatorRef);
         }}
       />
     </ApolloProvider>
-  )
-}
+  );
+};

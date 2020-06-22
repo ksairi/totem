@@ -1,6 +1,6 @@
-import { useMutation, useQuery } from '@apollo/react-hooks'
-import { gql } from 'apollo-boost'
-import React, { useEffect, useState } from 'react'
+import { useMutation, useQuery } from "@apollo/react-hooks";
+import { gql } from "apollo-boost";
+import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -8,37 +8,37 @@ import {
   StyleSheet,
   Text,
   View,
-} from 'react-native'
-import { TouchableOpacity } from 'react-native-gesture-handler'
-import Header from '../components/Header'
-import { colors, fontFamily, mercadoPagoQRUrl } from '../utils/constants'
+} from "react-native";
+import { TouchableOpacity } from "react-native-gesture-handler";
+import Header from "../components/Header";
+import { colors, fontFamily, mercadoPagoQRUrl } from "../utils/constants";
 import {
   cancelMercadoPagoQROrder,
   // createMercadoPagoQROrder,
-} from '../utils/functions'
+} from "../utils/functions";
 
 const styles = StyleSheet.create({
   instructions: {
     fontFamily: fontFamily.fontanaLight,
     fontSize: 15,
-    textAlign: 'center',
-    alignSelf: 'center',
+    textAlign: "center",
+    alignSelf: "center",
     paddingBottom: 10,
   },
   buttons: {
-    flexDirection: 'row',
+    flexDirection: "row",
     flex: 0.5,
     marginTop: 10,
   },
   cancel: {
-    backgroundColor: '#3f0913',
+    backgroundColor: "#3f0913",
     fontFamily: fontFamily.goboldBold,
     fontSize: 12,
-    color: 'white',
+    color: "white",
     borderBottomLeftRadius: 5,
     borderTopLeftRadius: 5,
-    textAlign: 'center',
-    justifyContent: 'center',
+    textAlign: "center",
+    justifyContent: "center",
     paddingVertical: 5,
     width: 80,
   },
@@ -47,15 +47,15 @@ const styles = StyleSheet.create({
     backgroundColor: colors.backgroundSelected,
     fontFamily: fontFamily.goboldBold,
     fontSize: 12,
-    color: 'white',
+    color: "white",
     borderBottomRightRadius: 5,
     borderTopRightRadius: 5,
-    textAlign: 'center',
-    justifyContent: 'center',
+    textAlign: "center",
+    justifyContent: "center",
     paddingVertical: 5,
     paddingHorizontal: 30,
   },
-})
+});
 
 const GET_CART_ITEMS = gql`
   {
@@ -74,42 +74,42 @@ const GET_CART_ITEMS = gql`
       dessert
     }
   }
-`
+`;
 const RESET_CART = gql`
   mutation ResetCart {
     resetCart @client
   }
-`
+`;
 
 export default ({ navigation }) => {
-  const [resetCart] = useMutation(RESET_CART)
-  const [orderCreated, setOrderCreated] = useState(false)
+  const [resetCart] = useMutation(RESET_CART);
+  const [orderCreated, setOrderCreated] = useState(false);
   const { loading: loadingCartItems, data: cartItemsData } = useQuery(
-    GET_CART_ITEMS,
-  )
+    GET_CART_ITEMS
+  );
   const resetOrder = () => {
-    resetCart()
-    navigation.navigate('HomeScreen')
-  }
+    resetCart();
+    navigation.navigate("HomeScreen");
+  };
   const payByCash = async () => {
-    await cancelMercadoPagoQROrder()
-    navigation.navigate('PayByCashScreen')
-  }
+    await cancelMercadoPagoQROrder();
+    navigation.navigate("PayByCashScreen");
+  };
   useEffect(() => {
     const timeoutId = setTimeout(() => {
       const total = cartItemsData.cartItems.reduce(
         (acc, curr) => acc + curr.qty * curr.price,
-        0,
-      )
-      Alert.alert('MercadoPago', `Pago realizado por $${total}!`, [
-        { text: 'Ok', onPress: () => resetOrder() },
-      ])
-    }, 7000)
+        0
+      );
+      Alert.alert("MercadoPago", `Pago realizado por $${total}!`, [
+        { text: "Ok", onPress: () => resetOrder() },
+      ]);
+    }, 7000);
 
     const createOrder = async () => {
       try {
         if (cartItemsData.cartItems.length) {
-          setOrderCreated(true)
+          setOrderCreated(true);
           // const result = await createMercadoPagoQROrder(cartItemsData.cartItems)
           // if (result.id) {
           //   setOrderCreated(true)
@@ -117,19 +117,19 @@ export default ({ navigation }) => {
         }
       } catch (error) {
         Alert.alert(
-          'Error al conectarse con mercado pago. Por favor intentar de nuevo',
-        )
+          "Error al conectarse con mercado pago. Por favor intentar de nuevo"
+        );
       }
-    }
+    };
 
-    createOrder()
+    createOrder();
     return () => {
-      clearTimeout(timeoutId)
-    }
-  }, [cartItemsData])
+      clearTimeout(timeoutId);
+    };
+  }, [cartItemsData]);
 
   if (loadingCartItems || !orderCreated) {
-    return <ActivityIndicator />
+    return <ActivityIndicator />;
   }
   return (
     <>
@@ -143,10 +143,11 @@ export default ({ navigation }) => {
         style={{
           fontFamily: fontFamily.goboldBold,
           fontSize: 20,
-          alignSelf: 'flex-end',
+          alignSelf: "flex-end",
           marginRight: 40,
           marginTop: -180,
-        }}>
+        }}
+      >
         PAGA TU PEDIDO CON QR
       </Text>
       <View
@@ -154,9 +155,10 @@ export default ({ navigation }) => {
           flex: 1,
           marginTop: 100,
           paddingHorizontal: 40,
-        }}>
+        }}
+      >
         <Text style={styles.instructions}>
-          1) Abrí la APP de Mercadopago en tu teléfono. {'\n'}
+          1) Abrí la APP de Mercadopago en tu teléfono. {"\n"}
           2) Seleccioná la opción “PAGA CON QR”.
         </Text>
         <Text style={styles.instructions}>
@@ -166,7 +168,7 @@ export default ({ navigation }) => {
           style={{
             width: 90,
             height: 90,
-            alignSelf: 'center',
+            alignSelf: "center",
             marginBottom: 10,
           }}
           source={{ uri: mercadoPagoQRUrl }}
@@ -177,15 +179,16 @@ export default ({ navigation }) => {
           comprobante de retiro)
         </Text>
 
-        <View style={{ alignSelf: 'center' }}>
+        <View style={{ alignSelf: "center" }}>
           <Text
             style={{
               marginTop: 20,
               fontFamily: fontFamily.fontanaLight,
               fontSize: 10,
-              textAlign: 'center',
-              alignSelf: 'center',
-            }}>
+              textAlign: "center",
+              alignSelf: "center",
+            }}
+          >
             Sino también podés...
           </Text>
           <View style={styles.buttons}>
@@ -199,5 +202,5 @@ export default ({ navigation }) => {
         </View>
       </View>
     </>
-  )
-}
+  );
+};

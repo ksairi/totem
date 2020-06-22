@@ -1,4 +1,4 @@
-import gql from 'graphql-tag'
+import gql from "graphql-tag";
 
 export const ADD_PRODUCT_TO_CART = gql`
   mutation AddCartItem(
@@ -43,4 +43,4 @@ export const ADD_PRODUCT_TO_CART = gql`
       price: $price
     ) @client
   }
-`
+`;

@@ -1,7 +1,7 @@
-import { useQuery } from '@apollo/react-hooks'
-import { gql } from 'apollo-boost'
-import React from 'react'
-import { useCallback } from 'react'
+import { useQuery } from "@apollo/react-hooks";
+import { gql } from "apollo-boost";
+import React from "react";
+import { useCallback } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -11,22 +11,22 @@ import {
   Text,
   TouchableOpacity,
   View,
-} from 'react-native'
-import Error from '../components/Error'
-import { colors, commonStyles, fontFamily } from '../utils/constants'
-import { getImageUrl } from '../utils/functions'
+} from "react-native";
+import Error from "../components/Error";
+import { colors, commonStyles, fontFamily } from "../utils/constants";
+import { getImageUrl } from "../utils/functions";
 
 const styles = StyleSheet.create({
   container: {
-    height: '20%',
-    justifyContent: 'flex-start',
+    height: "20%",
+    justifyContent: "flex-start",
     padding: commonStyles.commonHPadding,
     paddingTop: 5,
     paddingBottom: 5,
   },
   listContainer: {
     padding: commonStyles.commonHPadding,
-    justifyContent: 'flex-start',
+    justifyContent: "flex-start",
     paddingTop: 5,
     paddingBottom: 5,
   },
@@ -37,22 +37,22 @@ const styles = StyleSheet.create({
   dessertImage: {
     height: 40,
     width: 40,
-    resizeMode: 'contain',
+    resizeMode: "contain",
   },
   selected: {
     backgroundColor: colors.selected,
     height: 2,
     width: 25,
-    alignSelf: 'center',
+    alignSelf: "center",
   },
   price: {
-    color: '#5d1215',
+    color: "#5d1215",
     fontSize: 9,
     fontFamily: fontFamily.goboldBold,
     marginTop: 2,
-    textAlign: 'center',
+    textAlign: "center",
   },
-})
+});
 
 const GET_DESSERTS = gql`
   {
@@ -62,21 +62,21 @@ const GET_DESSERTS = gql`
       precio
     }
   }
-`
+`;
 
 export default (props) => {
-  const { loading, error, data } = useQuery(GET_DESSERTS)
+  const { loading, error, data } = useQuery(GET_DESSERTS);
 
   const onSelect = useCallback(
     (item) => {
       props.setSelectedDessert((selectedDessert) => {
         return selectedDessert && selectedDessert.id === item.id
           ? null
-          : { id: item.id, description: item.descripcion, price: item.precio }
-      })
+          : { id: item.id, description: item.descripcion, price: item.precio };
+      });
     },
-    [props.selectedDessert],
-  )
+    [props.selectedDessert]
+  );
   // tslint:disable-next-line: no-shadowed-variable
   const Item = useCallback(
     (item) => (
@@ -84,7 +84,7 @@ export default (props) => {
         <Image
           style={styles.dessertImage}
           source={{
-            uri: getImageUrl(item.id, item.descripcion, 'png'),
+            uri: getImageUrl(item.id, item.descripcion, "png"),
           }}
         />
         <Text style={styles.price}>${item.precio}</Text>
@@ -93,20 +93,20 @@ export default (props) => {
         )}
       </TouchableOpacity>
     ),
-    [props.selectedDessert],
-  )
+    [props.selectedDessert]
+  );
 
   const renderItem = useCallback(
     () => ({ item }) => (
       <Item id={item.id} descripcion={item.descripcion} precio={item.precio} />
     ),
-    [props.selectedDessert],
-  )
+    [props.selectedDessert]
+  );
   if (loading) {
-    return <ActivityIndicator />
+    return <ActivityIndicator />;
   }
   if (error) {
-    return <Error />
+    return <Error />;
   }
   return (
     <View style={styles.container}>
@@ -121,5 +121,5 @@ export default (props) => {
         />
       </SafeAreaView>
     </View>
-  )
-}
+  );
+};

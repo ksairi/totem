@@ -1,7 +1,7 @@
-import { useQuery } from '@apollo/react-hooks'
-import { gql } from 'apollo-boost'
-import React from 'react'
-import { useCallback } from 'react'
+import { useQuery } from "@apollo/react-hooks";
+import { gql } from "apollo-boost";
+import React from "react";
+import { useCallback } from "react";
 import {
   ActivityIndicator,
   Image,
@@ -9,44 +9,44 @@ import {
   Text,
   TouchableOpacity,
   View,
-} from 'react-native'
-import Error from '../components/Error'
-import { colors, commonStyles, fontFamily } from '../utils/constants'
-import { getImageUrl } from '../utils/functions'
+} from "react-native";
+import Error from "../components/Error";
+import { colors, commonStyles, fontFamily } from "../utils/constants";
+import { getImageUrl } from "../utils/functions";
 
 const styles = StyleSheet.create({
   container: {
-    justifyContent: 'flex-start',
+    justifyContent: "flex-start",
     padding: commonStyles.commonHPadding,
     paddingTop: 5,
-    height: '37%',
+    height: "37%",
   },
   friesSelection: {
-    flexDirection: 'row',
+    flexDirection: "row",
   },
   friesContainer: {
     paddingLeft: 5,
-    justifyContent: 'flex-start',
+    justifyContent: "flex-start",
     flex: 1,
   },
   addonsContainer: {
     flex: 2,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
   },
   title: {
     fontFamily: fontFamily.goboldBold,
     fontSize: 10,
   },
   friesImage: {
-    resizeMode: 'contain',
+    resizeMode: "contain",
     height: 30,
     width: 50,
   },
   friesName: {
     fontFamily: fontFamily.fontanaLight,
     fontSize: 10,
-    textAlign: 'center',
+    textAlign: "center",
   },
   itemContainer: {
     paddingTop: 5,
@@ -72,12 +72,12 @@ const styles = StyleSheet.create({
     height: 2,
   },
   price: {
-    color: '#5d1215',
+    color: "#5d1215",
     fontSize: 12,
     fontFamily: fontFamily.goboldBold,
-    textAlign: 'right',
+    textAlign: "right",
   },
-})
+});
 
 const GET_FRIES = gql`
   {
@@ -92,9 +92,9 @@ const GET_FRIES = gql`
       }
     }
   }
-`
+`;
 export default (props) => {
-  const { loading, error, data } = useQuery(GET_FRIES)
+  const { loading, error, data } = useQuery(GET_FRIES);
   const onFriesSelect = useCallback(
     (friesItem, addonItem) => () => {
       if (addonItem) {
@@ -108,7 +108,7 @@ export default (props) => {
                   description: addonItem.descripcion,
                   price: addonItem.precio,
                 },
-        }))
+        }));
       } else {
         props.setSelectedFries((selectedFries) => ({
           ...selectedFries,
@@ -124,15 +124,15 @@ export default (props) => {
             selectedFries.fries.id === friesItem.id
               ? { id: null }
               : selectedFries.addon,
-        }))
+        }));
       }
     },
-    [],
-  )
+    []
+  );
   const getDescription = useCallback((descripcion) => {
-    const result = descripcion.split(' ')
-    return result.length === 2 ? result[1] : result[0]
-  }, [])
+    const result = descripcion.split(" ");
+    return result.length === 2 ? result[1] : result[0];
+  }, []);
   // const getNamePadding = useCallback(
   //   index => ({
   //     paddingLeft: index === 0 ? 20 : index * 25,
@@ -143,25 +143,25 @@ export default (props) => {
     (index) => ({
       paddingLeft: index === 0 ? 0 : index * 20,
     }),
-    [],
-  )
+    []
+  );
   const friesAddons =
     data && data.papasFritas
       ? new Set<string>(
           data.papasFritas
             .map((fries) =>
               fries.agregados.map(({ id, descripcion, precio }) =>
-                JSON.stringify({ id, descripcion, precio }),
-              ),
+                JSON.stringify({ id, descripcion, precio })
+              )
             )
-            .flat(),
+            .flat()
         )
-      : new Set<string>()
+      : new Set<string>();
   if (loading) {
-    return <ActivityIndicator />
+    return <ActivityIndicator />;
   }
   if (error) {
-    return <Error />
+    return <Error />;
   }
   return (
     <View style={styles.container}>
@@ -173,11 +173,12 @@ export default (props) => {
               <TouchableOpacity
                 key={item.id}
                 onPress={onFriesSelect(item, null)}
-                style={[styles.itemContainer, getImagePadding(index)]}>
+                style={[styles.itemContainer, getImagePadding(index)]}
+              >
                 <Image
                   style={[styles.friesImage]}
                   source={{
-                    uri: getImageUrl(item.id, item.descripcion, 'png'),
+                    uri: getImageUrl(item.id, item.descripcion, "png"),
                   }}
                 />
                 {/* <View style={getNamePadding(index)}> */}
@@ -191,7 +192,8 @@ export default (props) => {
                             width: item.descripcion.length * 3.7,
                           }
                         : null,
-                    ]}>
+                    ]}
+                  >
                     {getDescription(item.descripcion)}
                   </Text>
                 </View>
@@ -204,12 +206,13 @@ export default (props) => {
         <View style={styles.addonsContainer}>
           {friesAddons.size > 0 ? (
             Array.from(friesAddons).map((str) => {
-              const addonItem = JSON.parse(str)
+              const addonItem = JSON.parse(str);
               return (
                 <TouchableOpacity
                   key={addonItem.id}
                   onPress={onFriesSelect(null, addonItem)}
-                  style={[styles.addOnContainer]}>
+                  style={[styles.addOnContainer]}
+                >
                   <Text style={styles.addon}>{addonItem.descripcion}</Text>
                   <View>
                     {props.selectedFries.addon.id === addonItem.id && (
@@ -225,7 +228,7 @@ export default (props) => {
                     </Text>
                   </View>
                 </TouchableOpacity>
-              )
+              );
             })
           ) : (
             <ActivityIndicator />
@@ -233,5 +236,5 @@ export default (props) => {
         </View>
       </View>
     </View>
-  )
-}
+  );
+};

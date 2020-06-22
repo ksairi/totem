@@ -1,5 +1,5 @@
-import { useMutation } from '@apollo/react-hooks'
-import React, { useCallback, useState } from 'react'
+import { useMutation } from "@apollo/react-hooks";
+import React, { useCallback, useState } from "react";
 import {
   Modal,
   ScrollView,
@@ -7,11 +7,11 @@ import {
   Text,
   TouchableOpacity,
   View,
-} from 'react-native'
-import ProductDetailItem from '../components/ProductDetailItem'
-import { commonStyles, fontFamily } from '../utils/constants'
-import { isANumber } from '../utils/functions'
-import { ADD_PRODUCT_TO_CART } from '../utils/gql'
+} from "react-native";
+import ProductDetailItem from "../components/ProductDetailItem";
+import { commonStyles, fontFamily } from "../utils/constants";
+import { isANumber } from "../utils/functions";
+import { ADD_PRODUCT_TO_CART } from "../utils/gql";
 
 const styles = StyleSheet.create({
   detailsContainer: {
@@ -25,43 +25,43 @@ const styles = StyleSheet.create({
   descriptionText: {
     fontFamily: fontFamily.fontanaLight,
     fontSize: 13,
-    textAlign: 'center',
+    textAlign: "center",
     paddingTop: 10,
     width: 100,
-    flexWrap: 'wrap',
+    flexWrap: "wrap",
   },
   priceBackground: {
     height: 32,
     width: 47,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     flex: 1,
   },
   buttonsContainer: {
-    flexDirection: 'row',
+    flexDirection: "row",
   },
   backContainer: {
     flex: 1,
-    backgroundColor: '#efc33e',
+    backgroundColor: "#efc33e",
     borderBottomLeftRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     height: 30,
   },
   continueContainer: {
     flex: 2,
-    backgroundColor: '#3f0913',
+    backgroundColor: "#3f0913",
     borderBottomRightRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     height: 30,
   },
-  back: { fontFamily: fontFamily.goboldBold, color: 'white', fontSize: 16 },
-  continue: { fontFamily: fontFamily.goboldBold, color: 'white', fontSize: 16 },
-})
+  back: { fontFamily: fontFamily.goboldBold, color: "white", fontSize: 16 },
+  continue: { fontFamily: fontFamily.goboldBold, color: "white", fontSize: 16 },
+});
 
 export default (props) => {
-  const [addCartItem] = useMutation(ADD_PRODUCT_TO_CART)
+  const [addCartItem] = useMutation(ADD_PRODUCT_TO_CART);
 
   const [details, setDetails] = useState({
     cookedState: null,
@@ -71,10 +71,10 @@ export default (props) => {
     addons: null,
     seasoningIds: null,
     seasonings: null,
-  })
+  });
   const cancelCallback = useCallback(() => {
-    props.onCancelProductDetails()
-  }, [])
+    props.onCancelProductDetails();
+  }, []);
 
   const continueCallback = useCallback(() => {
     addCartItem({
@@ -96,13 +96,13 @@ export default (props) => {
                 curr && isANumber(curr.price)
                   ? acc + parseFloat(curr.price)
                   : 0,
-              0,
+              0
             )),
       },
-    })
+    });
 
-    props.onContinueProductDetails()
-  }, [details])
+    props.onContinueProductDetails();
+  }, [details]);
 
   const {
     descripcion,
@@ -110,7 +110,7 @@ export default (props) => {
     tiposPanes,
     aderezos,
     agregados,
-  } = props.product
+  } = props.product;
 
   const getModalHeight = useCallback(() => {
     const qtyProductDetails = [
@@ -118,9 +118,9 @@ export default (props) => {
       tiposPanes,
       aderezos,
       agregados,
-    ].filter((detail) => detail.length).length
-    return qtyProductDetails * 130
-  }, [])
+    ].filter((detail) => detail.length).length;
+    return qtyProductDetails * 130;
+  }, []);
   const onItemSelectedCallback = useCallback(
     (productDetailId, ids, description, price) => {
       setDetails((prevDetails) => {
@@ -132,9 +132,9 @@ export default (props) => {
           addons: null,
           seasoningIds: null,
           seasonings: null,
-        }
+        };
         if (prevDetails) {
-          detailsCopy = { ...prevDetails }
+          detailsCopy = { ...prevDetails };
         }
         const newDetails = {
           ...detailsCopy,
@@ -144,27 +144,27 @@ export default (props) => {
             price,
             __typename: productDetailId,
           },
-        }
-        return newDetails
-      })
+        };
+        return newDetails;
+      });
     },
-    [],
-  )
+    []
+  );
 
   return (
-    <Modal animationType='slide' transparent={true} visible={props.visible}>
+    <Modal animationType="slide" transparent={true} visible={props.visible}>
       <View style={[commonStyles.modal, { height: getModalHeight() }]}>
         <ScrollView style={[props.style]}>
           {tiposCocciones && tiposCocciones.length > 0 && (
             <View style={styles.detailsContainer}>
               <ProductDetailItem
-                key='cookedState'
-                productDetailId='cookedState'
+                key="cookedState"
+                productDetailId="cookedState"
                 priceStyle={{}}
                 itemsStyle={{}}
                 items={tiposCocciones}
                 title={`Cómo querés la cocción de tu ${descripcion}? `}
-                image={require('../../assets/imgs/imgTCocciones.png')}
+                image={require("../../assets/imgs/imgTCocciones.png")}
                 onItemSelected={onItemSelectedCallback}
                 productImageStyle={{ width: 40, height: 41 }}
               />
@@ -173,13 +173,13 @@ export default (props) => {
           {tiposPanes.length > 0 && (
             <View style={styles.detailsContainer}>
               <ProductDetailItem
-                key='bread'
-                productDetailId='bread'
+                key="bread"
+                productDetailId="bread"
                 priceStyle={{}}
                 itemsStyle={{}}
                 items={tiposPanes}
-                title='Qué tipo de pan querés en tu pedido?'
-                image={require('../../assets/imgs/imgTPanes.png')}
+                title="Qué tipo de pan querés en tu pedido?"
+                image={require("../../assets/imgs/imgTPanes.png")}
                 onItemSelected={onItemSelectedCallback}
                 productImageStyle={{ width: 48, height: 44 }}
               />
@@ -189,17 +189,17 @@ export default (props) => {
             <View style={styles.detailsContainer}>
               <ProductDetailItem
                 multiselect
-                key='seasonings'
-                productDetailId='seasonings'
+                key="seasonings"
+                productDetailId="seasonings"
                 priceStyle={{}}
                 itemsStyle={{}}
                 items={aderezos}
                 free
-                title='Querés ponerle un aderezo?'
-                image={require('../../assets/imgs/imgAderezos.png')}
+                title="Querés ponerle un aderezo?"
+                image={require("../../assets/imgs/imgAderezos.png")}
                 onItemSelected={onItemSelectedCallback}
                 productImageStyle={{ width: 40, height: 54 }}
-                none='Sin Aderezo'
+                none="Sin Aderezo"
               />
             </View>
           )}
@@ -207,13 +207,13 @@ export default (props) => {
             <View style={styles.detailsContainer}>
               <ProductDetailItem
                 multiselect
-                key='addons'
-                productDetailId='addons'
+                key="addons"
+                productDetailId="addons"
                 priceStyle={{ fontSize: 8 }}
                 itemsStyle={{}}
                 items={agregados}
-                title='Querés sumar algún agregado?'
-                image={require('../../assets/imgs/imgAgregados.png')}
+                title="Querés sumar algún agregado?"
+                image={require("../../assets/imgs/imgAgregados.png")}
                 onItemSelected={onItemSelectedCallback}
                 productImageStyle={{
                   width: 43,
@@ -226,16 +226,18 @@ export default (props) => {
         <View style={styles.buttonsContainer}>
           <TouchableOpacity
             onPress={cancelCallback}
-            style={[styles.backContainer]}>
+            style={[styles.backContainer]}
+          >
             <Text style={styles.back}>VOLVER</Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={continueCallback}
-            style={[styles.continueContainer]}>
+            style={[styles.continueContainer]}
+          >
             <Text style={styles.continue}>CONTINUAR &gt;</Text>
           </TouchableOpacity>
         </View>
       </View>
     </Modal>
-  )
-}
+  );
+};

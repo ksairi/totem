@@ -1,6 +1,6 @@
-import { useQuery } from '@apollo/react-hooks'
-import { gql } from 'apollo-boost'
-import React from 'react'
+import { useQuery } from "@apollo/react-hooks";
+import { gql } from "apollo-boost";
+import React from "react";
 import {
   ActivityIndicator,
   Dimensions,
@@ -9,35 +9,35 @@ import {
   Text,
   TouchableOpacity,
   View,
-} from 'react-native'
-import Footer from '../components/Footer'
-import Header from '../components/Header'
-import { fontFamily } from '../utils/constants'
+} from "react-native";
+import Footer from "../components/Footer";
+import Header from "../components/Header";
+import { fontFamily } from "../utils/constants";
 
-import { getImageUrl } from '../utils/functions'
-import Error from './../components/Error'
+import { getImageUrl } from "../utils/functions";
+import Error from "./../components/Error";
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: 'white',
-    alignItems: 'flex-start',
-    justifyContent: 'center',
+    backgroundColor: "white",
+    alignItems: "flex-start",
+    justifyContent: "center",
   },
   welcomeContainer: {
     flex: 0.5,
     paddingLeft: 30,
   },
   img: {
-    width: Dimensions.get('window').width - 20,
-    height: Dimensions.get('window').height - 230,
-    alignSelf: 'center',
+    width: Dimensions.get("window").width - 20,
+    height: Dimensions.get("window").height - 230,
+    alignSelf: "center",
   },
   imgContainer: {
     flex: 3.5,
-    alignSelf: 'center',
+    alignSelf: "center",
   },
-})
+});
 
 const GET_DESTACADOS = gql`
   {
@@ -49,14 +49,14 @@ const GET_DESTACADOS = gql`
       }
     }
   }
-`
+`;
 const onPressImg = (navigation, section) => () => {
-  navigation.navigate('HomeScreen', { section })
-}
+  navigation.navigate("HomeScreen", { section });
+};
 
 const onPressScreen = (navigation) => () => {
-  navigation.navigate('HomeScreen')
-}
+  navigation.navigate("HomeScreen");
+};
 
 const getWelcomeComponent = () => (
   <View style={styles.welcomeContainer}>
@@ -66,16 +66,17 @@ const getWelcomeComponent = () => (
         height: 75,
         bottom: 35,
         right: -10,
-        position: 'absolute',
+        position: "absolute",
       }}
-      source={require('../../assets/imgs/logo.png')}
+      source={require("../../assets/imgs/logo.png")}
     />
     <Text
       style={{
         fontFamily: fontFamily.goboldBold,
         fontSize: 20,
         paddingBottom: 5,
-      }}>
+      }}
+    >
       BIENVENIDO
     </Text>
     <Text
@@ -84,36 +85,40 @@ const getWelcomeComponent = () => (
         fontSize: 18,
         marginLeft: 20,
         marginTop: 10,
-      }}>
+      }}
+    >
       TOCA LA PANTALLA PARA HACER TU PEDIDO
     </Text>
   </View>
-)
+);
 
 const showDestacados = (destacados, navigation) => {
   if (destacados && destacados.length > 0) {
-    const destacado = destacados[0]
+    const destacado = destacados[0];
     return (
       <TouchableOpacity
         style={styles.container}
-        onPress={onPressScreen(navigation)}>
+        onPress={onPressScreen(navigation)}
+      >
         <Header style={{ flex: 0.7 }} imageStyle={{ height: 80 }} />
         <TouchableOpacity
           key={destacado.id}
           onPress={onPressImg(navigation, destacado.grupoProducto.descripcion)}
-          style={styles.imgContainer}>
+          style={styles.imgContainer}
+        >
           <View
             style={{
               borderBottomLeftRadius: 25,
               borderBottomRightRadius: 25,
               borderTopRightRadius: 20,
               borderTopLeftRadius: 20,
-              overflow: 'hidden',
-            }}>
+              overflow: "hidden",
+            }}
+          >
             <Image
               style={styles.img}
               source={{
-                uri: getImageUrl(destacado.id, destacado.descripcion, 'png'),
+                uri: getImageUrl(destacado.id, destacado.descripcion, "png"),
               }}
             />
           </View>
@@ -121,21 +126,21 @@ const showDestacados = (destacados, navigation) => {
         {getWelcomeComponent()}
         <Footer style={{ flex: 0.1 }} />
       </TouchableOpacity>
-    )
+    );
   }
 
   if (!destacados || destacados.length === 0) {
-    return getWelcomeComponent()
+    return getWelcomeComponent();
   }
-}
+};
 export default ({ navigation }) => {
-  const { loading, error, data } = useQuery(GET_DESTACADOS)
+  const { loading, error, data } = useQuery(GET_DESTACADOS);
   if (error) {
-    return <Error />
+    return <Error />;
   }
   return loading ? (
-    <ActivityIndicator size='large' color='#0000ff' />
+    <ActivityIndicator size="large" color="#0000ff" />
   ) : (
     showDestacados(data.destacados, navigation)
-  )
-}
+  );
+};

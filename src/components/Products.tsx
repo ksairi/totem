@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback } from "react";
 import {
   Image,
   ImageBackground,
@@ -6,20 +6,20 @@ import {
   StyleSheet,
   Text,
   View,
-} from 'react-native'
-import { TouchableOpacity } from 'react-native-gesture-handler'
-import { commonStyles, fontFamily } from '../utils/constants'
-import { getImageUrl } from '../utils/functions'
+} from "react-native";
+import { TouchableOpacity } from "react-native-gesture-handler";
+import { commonStyles, fontFamily } from "../utils/constants";
+import { getImageUrl } from "../utils/functions";
 
 const styles = StyleSheet.create({
   container: {
-    justifyContent: 'center',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    justifyContent: "center",
+    flexDirection: "row",
+    flexWrap: "wrap",
   },
 
   productContainer: {
-    alignItems: 'center',
+    alignItems: "center",
     paddingLeft: 10,
   },
 
@@ -35,45 +35,47 @@ const styles = StyleSheet.create({
   descriptionText: {
     fontFamily: fontFamily.fontanaLight,
     fontSize: 13,
-    textAlign: 'center',
+    textAlign: "center",
     paddingTop: 10,
     width: 100,
-    flexWrap: 'wrap',
+    flexWrap: "wrap",
   },
   priceBackground: {
     height: 22,
     width: 33,
-    resizeMode: 'contain',
-    justifyContent: 'center',
-    alignItems: 'center',
+    resizeMode: "contain",
+    justifyContent: "center",
+    alignItems: "center",
   },
-})
+});
 
 export default (props) => {
   if (!props.products) {
-    return null
+    return null;
   }
   const showProducDetails = useCallback(
     (onProductSelected, product) => () => {
-      onProductSelected(product)
+      onProductSelected(product);
     },
-    [],
-  )
+    []
+  );
   return (
     <ScrollView
-      style={[props.style, props.dimOpacity ? commonStyles.dimpOpacity : null]}>
+      style={[props.style, props.dimOpacity ? commonStyles.dimpOpacity : null]}
+    >
       <View style={[styles.container]}>
         {props.products.map((product) => (
           <TouchableOpacity
             key={product.id}
             onPress={showProducDetails(props.onProductSelected, product)}
-            style={[styles.productContainer]}>
-            <View style={{ flexDirection: 'row', flex: 1, paddingBottom: 10 }}>
+            style={[styles.productContainer]}
+          >
+            <View style={{ flexDirection: "row", flex: 1, paddingBottom: 10 }}>
               <View style={{ height: 45, width: 45 }}>
                 {product.esNuevo && (
                   <Image
                     style={{ height: 45, width: 45, bottom: -25 }}
-                    source={require('../../assets/imgs/newProduct.png')}
+                    source={require("../../assets/imgs/newProduct.png")}
                   />
                 )}
               </View>
@@ -82,14 +84,15 @@ export default (props) => {
                   styles.priceBackground,
                   { bottom: -35, marginLeft: 10 },
                 ]}
-                source={require('../../assets/imgs/priceBg.png')}>
+                source={require("../../assets/imgs/priceBg.png")}
+              >
                 <Text style={styles.priceText}> ${product.precio}</Text>
               </ImageBackground>
             </View>
             <Image
               style={styles.productImage}
               source={{
-                uri: getImageUrl(product.id, product.descripcion, 'png'),
+                uri: getImageUrl(product.id, product.descripcion, "png"),
               }}
             />
             <Text style={styles.descriptionText}> {product.descripcion}</Text>
@@ -97,5 +100,5 @@ export default (props) => {
         ))}
       </View>
     </ScrollView>
-  )
-}
+  );
+};

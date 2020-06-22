@@ -1,6 +1,6 @@
-import { useQuery } from '@apollo/react-hooks'
-import { gql } from 'apollo-boost'
-import React from 'react'
+import { useQuery } from "@apollo/react-hooks";
+import { gql } from "apollo-boost";
+import React from "react";
 import {
   ActivityIndicator,
   Dimensions,
@@ -8,17 +8,23 @@ import {
   StyleSheet,
   Text,
   View,
-} from 'react-native'
-import { TextInput, TouchableOpacity } from 'react-native-gesture-handler'
-import Cart from '../components/Cart'
-import Header from '../components/Header'
-import { commonStyles, fontFamily } from '../utils/constants'
+} from "react-native";
+import { TextInput, TouchableOpacity } from "react-native-gesture-handler";
+import Cart from "../components/Cart";
+import Header from "../components/Header";
+import { commonStyles, fontFamily } from "../utils/constants";
+
+import { CartItem } from "types";
+
+type CartItemData = {
+  cartItems: CartItem[];
+};
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
+    flexDirection: "row",
     flex: 2,
-    width: Dimensions.get('window').width,
+    width: Dimensions.get("window").width,
   },
   label: {
     fontFamily: fontFamily.goboldBold,
@@ -26,7 +32,7 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 0.3,
-    borderColor: 'black',
+    borderColor: "black",
     borderRadius: 5,
   },
   payTypeWrapper: {
@@ -38,7 +44,7 @@ const styles = StyleSheet.create({
     height: 100,
     borderRadius: 5,
   },
-})
+});
 
 const GET_CART_ITEMS = gql`
   {
@@ -57,24 +63,24 @@ const GET_CART_ITEMS = gql`
       dessert
     }
   }
-`
+`;
 
 export default ({ navigation }) => {
-  const { loading: loadingCartItems, data: cartItemsData } = useQuery(
-    GET_CART_ITEMS,
-  )
+  const { loading: loadingCartItems, data: cartItemsData } = useQuery<
+    CartItemData
+  >(GET_CART_ITEMS);
   const onCashPress = () => {
-    navigation.navigate('PayByCashScreen')
-  }
+    navigation.navigate("PayByCashScreen");
+  };
   const onCardPress = () => {
-    navigation.navigate('PayByCardScreen')
-  }
+    navigation.navigate("PayByCardScreen");
+  };
   const onQRPress = () => {
-    navigation.navigate('PayByQRScreen')
-  }
+    navigation.navigate("PayByQRScreen");
+  };
 
   if (loadingCartItems) {
-    return <ActivityIndicator />
+    return <ActivityIndicator />;
   }
   return (
     <View style={[{ flex: 1 }]}>
@@ -88,32 +94,33 @@ export default ({ navigation }) => {
         style={{
           fontFamily: fontFamily.goboldBold,
           fontSize: 30,
-          alignSelf: 'flex-end',
+          alignSelf: "flex-end",
           marginRight: 80,
           marginTop: -130,
-        }}>
+        }}
+      >
         TU PEDIDO
       </Text>
       <>
         <View
           style={{
             marginTop: 30,
-            backgroundColor: '#d5d5d5',
+            backgroundColor: "#d5d5d5",
             height: 3,
-            width: Dimensions.get('window').width,
+            width: Dimensions.get("window").width,
           }}
         />
         <Image
           style={{
-            width: Dimensions.get('window').width,
+            width: Dimensions.get("window").width,
             height: 3,
           }}
-          source={require('../../assets/imgs/header.jpg')}
+          source={require("../../assets/imgs/header.jpg")}
         />
       </>
       <>
         <Cart
-          style={{
+          viewStyle={{
             flex: 0.25,
             paddingHorizontal: commonStyles.commonHPadding,
             marginTop: 15,
@@ -125,12 +132,13 @@ export default ({ navigation }) => {
       </>
       <View
         style={{
-          flexDirection: 'row',
-          justifyContent: 'flex-start',
-          alignItems: 'center',
+          flexDirection: "row",
+          justifyContent: "flex-start",
+          alignItems: "center",
           flex: 0.3,
           paddingLeft: commonStyles.commonHPadding,
-        }}>
+        }}
+      >
         <View style={{ paddingRight: 10 }}>
           <Text style={styles.label}>COMENTARIOS</Text>
           <TextInput style={[styles.input, { width: 240, height: 60 }]} />
@@ -146,28 +154,29 @@ export default ({ navigation }) => {
         </Text>
         <View
           style={{
-            flexDirection: 'row',
-            justifyContent: 'flex-start',
+            flexDirection: "row",
+            justifyContent: "flex-start",
             paddingLeft: 10,
-          }}>
+          }}
+        >
           <TouchableOpacity style={styles.payTypeWrapper} onPress={onCashPress}>
             <Image
-              source={require('../../assets/imgs/cash.png')}
+              source={require("../../assets/imgs/cash.png")}
               style={styles.payType}
             />
           </TouchableOpacity>
           <TouchableOpacity style={styles.payTypeWrapper} onPress={onCardPress}>
             <Image
-              source={require('../../assets/imgs/cards.png')}
+              source={require("../../assets/imgs/cards.png")}
               style={[
                 styles.payType,
-                { borderWidth: 0.3, borderColor: 'black' },
+                { borderWidth: 0.3, borderColor: "black" },
               ]}
             />
           </TouchableOpacity>
           <TouchableOpacity style={styles.payTypeWrapper} onPress={onQRPress}>
             <Image
-              source={require('../../assets/imgs/mercadopago.png')}
+              source={require("../../assets/imgs/mercadopago.png")}
               style={styles.payType}
             />
           </TouchableOpacity>
@@ -177,16 +186,16 @@ export default ({ navigation }) => {
         <View
           style={{
             marginTop: 30,
-            backgroundColor: '#d5d5d5',
+            backgroundColor: "#d5d5d5",
             height: 3,
-            width: Dimensions.get('window').width,
+            width: Dimensions.get("window").width,
           }}
         />
         <Image
-          style={{ width: Dimensions.get('window').width, height: 8 }}
-          source={require('../../assets/imgs/header.jpg')}
+          style={{ width: Dimensions.get("window").width, height: 8 }}
+          source={require("../../assets/imgs/header.jpg")}
         />
       </>
     </View>
-  )
-}
+  );
+};

@@ -1,0 +1,22 @@
+type CartItem = {
+  id: number;
+  qty: number;
+  description: string;
+  cookedState: string;
+  breadId: number;
+  bread: string;
+  addonIds: number[];
+  addons: string;
+  seasoningIds;
+  seasonings: number[];
+  friesId: number;
+  friesAddonId: number;
+  fries: string;
+  drinkId: number;
+  drinkSizeId: number;
+  drink: string;
+  dessertId: number;
+  dessert: string;
+  price: number;
+};
+export type { CartItem };
