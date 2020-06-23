@@ -13,7 +13,7 @@ import {
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { commonStyles, fontFamily } from "../utils/constants";
 
-import type { CartItem } from "types";
+import { CartItem } from "types";
 
 export type Props = {
   cartItems: CartItem[];

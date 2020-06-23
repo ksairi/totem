@@ -1,4 +1,4 @@
-type CartItem = {
+export type CartItem = {
   id: number;
   qty: number;
   description: string;
@@ -19,4 +19,3 @@ type CartItem = {
   dessert: string;
   price: number;
 };
-export type { CartItem };

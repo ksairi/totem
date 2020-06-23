@@ -114,7 +114,6 @@ export default ({ navigation }) => {
       >
         <View style={{ paddingRight: 10, flex: 0.3 }}>
           <Categories
-            style={{}}
             onCategorySelected={categoryOnPress}
             dimOpacity={dimOpacity()}
             categorySelected={categorySelected}

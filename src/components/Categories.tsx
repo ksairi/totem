@@ -1,10 +1,29 @@
 import { useQuery } from "@apollo/react-hooks";
 import { gql } from "apollo-boost";
 import React, { useCallback } from "react";
-import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  StyleSheet,
+  Text,
+  View,
+  ViewStyle,
+} from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import Error from "../components/Error";
 import { colors, commonStyles, fontFamily } from "../utils/constants";
+
+import { GrupoProducto } from "utils/schema";
+
+type Props = {
+  onCategorySelected: (item: GrupoProducto) => void;
+  dimOpacity: boolean;
+  categorySelected: GrupoProducto;
+  style?: ViewStyle;
+};
+
+type CategoriesData = {
+  gruposProductos: GrupoProducto[];
+};
 
 const styles = StyleSheet.create({
   container: {
@@ -53,8 +72,8 @@ const GET_CATEGORIES = gql`
   }
 `;
 
-export default (props) => {
-  const { loading, error, data } = useQuery(GET_CATEGORIES);
+export default (props: Props) => {
+  const { loading, error, data } = useQuery<CategoriesData>(GET_CATEGORIES);
 
   const categoryOnPress = useCallback(
     (grupoProducto) => () => {
@@ -82,17 +101,16 @@ export default (props) => {
           style={[styles.categoryContainer]}
         >
           <Text style={[styles.categoryText]}>{grupoProducto.descripcion}</Text>
-          {props.categorySelected &&
-            props.categorySelected.id === grupoProducto.id && (
-              <View
-                style={{
-                  backgroundColor: colors.selected,
-                  height: 2,
-                  width: 60,
-                  alignSelf: "center",
-                }}
-              />
-            )}
+          {props.categorySelected?.id === grupoProducto.id && (
+            <View
+              style={{
+                backgroundColor: colors.selected,
+                height: 2,
+                width: 60,
+                alignSelf: "center",
+              }}
+            />
+          )}
         </TouchableOpacity>
       ))}
     </View>
