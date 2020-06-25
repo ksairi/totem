@@ -110,7 +110,6 @@ const client = new ApolloClient({
             price,
             __typename: "CartItem",
           };
-          // tslint:disable-next-line: no-shadowed-variable
           const data = {
             cartItems: [newCartItem, ...cartItems],
           };
@@ -119,92 +118,33 @@ const client = new ApolloClient({
           return newCartItem;
         }
       },
-      updateCartItem: (
-        _,
-        {
-          id,
-          qty,
-          description = null,
-          cookedState = null,
-          price = null,
-          breadId = null,
-          bread = null,
-          seasoningIds = null,
-          seasonings = null,
-          addonIds = null,
-          addons = null,
-          friesId = null,
-          fries = null,
-          friesAddonId = null,
-          drinkId = null,
-          drinkSizeId = null,
-          drink = null,
-          dessertId = null,
-          dessert = null,
-          __typename = null,
-        },
-        { cache }
-      ) => {
-        const query = gql`
-          query GetCartItems {
-            cartItems @client {
-              id
-              qty
-              description
-              cookedState
-              breadId
-              bread
-              addonIds
-              addons
-              seasoningIds
-              seasonings
-              friesId
-              fries
-              friesAddonId
-              drinkId
-              drinkSizeId
-              drink
-              dessertId
-              dessert
-              price
-            }
-          }
-        `;
-        const { cartItems } = cache.readQuery({ query });
-        // tslint:disable-next-line: no-shadowed-variable
+      updateCartItem: (_, vars, { cache }) => {
         let updatedCartItems = null;
-        let cartItemToUpdate = null;
-        if (qty > 0) {
-          cartItemToUpdate = {
-            id,
-            qty,
-            description,
-            cookedState,
-            breadId,
-            bread,
-            addonIds,
-            addons,
-            seasoningIds,
-            seasonings,
-            friesId,
-            fries,
-            friesAddonId,
-            drinkId,
-            drinkSizeId,
-            drink,
-            dessertId,
-            dessert,
-            price,
-            __typename,
-          };
-
-          updatedCartItems = cartItems.map((cartItem) =>
-            cartItem.id === id ? cartItemToUpdate : cartItem
-          );
+        const cartItemToUpdate = null;
+        if (vars.qty > 0) {
+          const fragment = gql`
+            fragment totalQty on CartItem @client {
+              qty
+            }
+          `;
+          const id = `CartItem:${vars.id}`;
+          const totalQty = cache.readFragment({ fragment, id });
+          const data = { ...totalQty, qty: vars.qty };
+          cache.writeData({ data, id });
         } else {
-          updatedCartItems = cartItems.filter((cartItem) => cartItem.id !== id);
+          const query = gql`
+            query GetCartItems {
+              cartItems @client {
+                id
+              }
+            }
+          `;
+          const { cartItems } = cache.readQuery({ query });
+          updatedCartItems = cartItems.filter(
+            (cartItem) => cartItem.id !== vars.id
+          );
+          cache.writeData({ data: { cartItems: updatedCartItems } });
         }
-        cache.writeData({ data: { cartItems: updatedCartItems } });
         return cartItemToUpdate;
       },
       removeCartItem: (_, { id }, { cache }) => {
@@ -212,24 +152,6 @@ const client = new ApolloClient({
           query GetCartItems {
             cartItems @client {
               id
-              qty
-              description
-              cookedState
-              breadId
-              bread
-              addonIds
-              addons
-              seasoningIds
-              seasonings
-              friesId
-              friesAddonId
-              fries
-              drinkId
-              drinkSizeId
-              drink
-              dessertId
-              dessert
-              price
             }
           }
         `;
@@ -238,7 +160,6 @@ const client = new ApolloClient({
           (cartItem) => cartItem.id !== id
         );
 
-        // tslint:disable-next-line: no-shadowed-variable
         const data = {
           cartItems: updatedCartItems,
         };
@@ -246,7 +167,6 @@ const client = new ApolloClient({
         return null;
       },
       resetCart: (_, __, { cache }) => {
-        // tslint:disable-next-line: no-shadowed-variable
         const data = {
           cartItems: [],
         };
